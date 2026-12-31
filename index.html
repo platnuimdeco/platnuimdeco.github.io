@@ -36,6 +36,7 @@ header img{width:clamp(210px,30vw,320px);height:auto}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.55),rgb(0 0 0/.12) 45%,rgb(0 0 0/.68))}
 .hero h1{text-wrap:balance;font-size:clamp(32px,6vw,54px);line-height:1.25;font-weight:600;color:rgb(255 255 255/.94);text-shadow:0 1px 18px rgb(0 0 0/.45)}
 .hero p{margin:4px 0 0}
+#idea{position:absolute;top:14px;left:14px;font-size:12px;line-height:1;padding:7px 10px;border-radius:4px;background:rgb(23 22 21/.72);color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 #about{max-width:54ch;margin:14px auto 26px;font-size:14px;line-height:1.7;color:rgb(255 255 255/.92);text-shadow:0 1px 12px rgb(0 0 0/.6)}
 #about h2{font-size:14px;font-weight:600}
@@ -110,6 +111,7 @@ header img,.inside header img{width:190px}
 .hero::after{top:-1px;height:calc(102vw + 3px);background:linear-gradient(var(--ink),rgb(23 22 21/0) 14%,rgb(23 22 21/0) 50%,var(--ink))}
 .hero h1{font-size:clamp(25px,7.6vw,31px)}
 #about{font-size:13px;margin:18px auto 20px}
+#idea{top:auto;bottom:calc(100% - 74vw)}
 .hero .btn{padding:0 20px}
 .tabs{gap:5px;margin:10px 0 12px}.tabs button{padding:0 9px;font-size:12.5px}
 .shop{padding-inline:12px}#services{margin-bottom:20px}#services h2,#works h2{font-size:18px}.strip{margin-inline:-12px;padding-inline:12px}.strip a{flex:0 0 112px;height:84px}.strip span{font-size:12px;padding:3px 6px}
@@ -125,6 +127,7 @@ header img,.inside header img{width:190px}
 
 <main id="home">
   <section class="hero pad">
+    <span id="idea" hidden></span>
     <div>
       <h1>الديكور الداخلي وواجهات المحلات</h1>
       <p class="fr sub" lang="fr" dir="ltr">Décoration et revêtement intérieur, extérieur et façades</p>
@@ -228,7 +231,7 @@ const pic=HERO.map((pos,i)=>{const m=new Image();m.alt='';m.style.objectPosition
 pic[0].onload=pic[0].onerror=()=>{for(let i=1;i<pic.length;i++)load(i)};
 pic[0].className='on';load(0);box.prepend(...pic);
 let at=0;
-if(pic.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const n=(at+1)%pic.length;if(!pic[n].complete||!pic[n].naturalWidth)return;pic[at].className='';pic[n].className='on';at=n},5000);
+if(pic.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const n=(at+1)%pic.length;if(!pic[n].complete||!pic[n].naturalWidth)return;pic[at].className='';pic[n].className='on';at=n;$('idea').hidden=!HERO[n][2];$('idea').textContent=HERO[n][2]||''},5000);
 // Price calculator. The prices are in prices.js; while one that is needed is missing, no total is shown.
 const F=$('cf'),NF=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
 const val=n=>{const t=F.elements[n].value.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[,،٫]/g,'.').trim(),v=/^\d*\.?\d+$|^\d+\.$/.test(t)?parseFloat(t):0;return Math.min(v,10000)};
