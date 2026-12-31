@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>لوحة التحكم | Platnuim Deco</title>
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#171615;--soft:#66625d;--edge:#d8d4cf;--bad:#a3261b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Alexandria,"Segoe UI",Tahoma,sans-serif}
+header{background:var(--ink);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{width:120px;height:auto;display:block}
+main{max-width:640px;margin:auto;padding:20px 16px 110px}
+h1{font-size:24px;line-height:1.4;margin:0 0 14px}
+p{margin:0 0 14px}
+.soft{color:var(--soft);font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;padding:0 18px;border-radius:4px;border:1.5px solid var(--edge);background:#fff}
+button:disabled{opacity:.5;cursor:default}
+.go{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600;width:100%}
+.bad{color:var(--bad)}
+label{display:block;font-weight:600;margin-top:18px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #8a8580;border-radius:4px;background:#fff;margin-top:6px}
+:focus-visible{outline:3px solid #8a8580;outline-offset:2px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.quick button{min-height:44px;padding:0 12px;font-size:14px}
+.work{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:10px 0;border:0;border-bottom:1px solid var(--edge);border-radius:0}
+.work img{width:88px;height:66px;object-fit:cover;border-radius:4px;background:#ebe8e4;flex:none}
+.work b{display:block;font-weight:600}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:#ebe8e4;display:block}
+.shot div{display:flex;gap:6px;margin-top:6px}
+.shot button{flex:1;min-height:44px;padding:0 6px;font-size:14px}
+.pick{display:grid;place-items:center;min-height:64px;border:1.5px dashed #8a8580;border-radius:4px;margin-top:10px;cursor:pointer}
+.pick:focus-within{outline:3px solid #8a8580}
+.pick input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+#bar{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--edge);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+#bar>div{max-width:608px;margin:auto}
+#msg:not(:empty){padding:12px 14px;border:1.5px solid var(--ink);border-radius:4px;margin-bottom:16px}
+#msg.bad{border-color:var(--bad)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><img src="img/logo.png" alt="Platnuim Deco"><button type="button" id="out" hidden style="background:none;color:#fff">خروج</button></header>
+<main>
+<div id="msg" role="status" aria-live="polite"></div>
+
+<section id="login" hidden>
+  <h1>لوحة التحكم</h1>
+  <p>الصق مفتاح الدخول. يُحفظ في هذا الهاتف فقط، ولا تعطه لأحد.</p>
+  <label for="key">مفتاح الدخول</label>
+  <input id="key" type="password" autocomplete="off" dir="ltr">
+  <p></p><button type="button" class="go" id="enter">دخول</button>
+</section>
+
+<section id="list" hidden>
+  <h1>أعمالي في الموقع</h1>
+  <button type="button" class="go" id="add">+ إضافة عمل جديد</button>
+  <p class="soft" style="margin-top:14px">اضغط على أي عمل لتعديله أو حذفه.</p>
+  <div id="works"></div>
+</section>
+
+<section id="edit" hidden>
+  <button type="button" id="back">→ رجوع</button>
+  <h1 id="editTitle" style="margin-top:14px"></h1>
+  <label for="name">اسم العمل</label><input id="name" maxlength="60" placeholder="مثال: صالون بسقف مضيء">
+  <label for="city">المدينة فقط، بدون عنوان</label><input id="city" maxlength="40" list="cities"><datalist id="cities"></datalist>
+  <label for="year">السنة</label><input id="year" maxlength="12" inputmode="numeric">
+  <label for="kind">النوع</label><select id="kind"></select>
+  <label for="did">ماذا عملتم هنا؟</label><textarea id="did" rows="3" maxlength="250"></textarea>
+  <div class="quick" id="quick"></div>
+  <label>الصور</label>
+  <p class="soft" style="margin:4px 0 0">الصورة الأولى هي الغلاف. لا تضع صورًا فيها أهل البيت أو شاشة كاميرات أو عنوان.</p>
+  <div class="shots" id="shots"></div>
+  <label class="pick" for="files"><span>+ اختيار صور من الهاتف</span><input id="files" type="file" accept="image/*" multiple></label>
+  <p></p><button type="button" class="bad" id="del">حذف هذا العمل من الموقع</button>
+  <div id="bar"><div><button type="button" class="go" id="save">نشر في الموقع</button></div></div>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),API='https://api.github.com';
+// The site's own address says which GitHub store it lives in.
+const local=location.hostname==='localhost'||location.hostname==='127.0.0.1';
+const owner=local?'test':location.hostname.split('.')[0],first=location.pathname.split('/')[1];
+const repo=local?'site':first&&!first.includes('.')?first:location.hostname;
+const BASE=`/repos/${owner}/${repo}`,KEY='platnuim-key';
+const KINDS=['منازل','محلات وواجهات','مكاتب ومبانٍ','أسقف وإضاءة'];
+const QUICK=['ركّبنا أسقفًا فقط.','ركّبنا أسقفًا مع الليد.','ركّبنا تراك لايت.','عملنا جدار تلفاز.','عملنا واجهة المحل مع الليد.'];
+let key='',hero='',works=[],now=null,shots=[],dirty=false,busy=false;
+
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':'';if(t)scrollTo({top:0})};
+const page=p=>{for(const s of ['login','list','edit'])$(s).hidden=s!==p;$('out').hidden=p==='login';scrollTo({top:0})};
+class Stop extends Error{}
+
+async function api(path,body,method){
+  let r;
+  try{r=await fetch(API+BASE+path,{method:method||(body?'POST':'GET'),cache:'no-store',headers:{Authorization:'Bearer '+key,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)})}
+  catch{throw new Stop('لا يوجد اتصال بالإنترنت. تأكد منه ثم أعد المحاولة.')}
+  if(r.ok)return r.json();
+  if(r.status===401)throw new Stop('المفتاح غير صحيح أو انتهت مدته.');
+  if(r.status===409||r.status===422&&method==='PATCH')throw new Stop('تغيّر الموقع من جهاز آخر في نفس الوقت. اضغط «نشر» مرة ثانية.');
+  if(r.status===403||r.status===404)throw new Stop('هذا المفتاح لا يملك صلاحية تعديل الموقع.');
+  throw new Stop('حدث خطأ في الحفظ ('+r.status+'). أعد المحاولة بعد قليل.');
+}
+const bytes=b64=>Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0));
+const base64=blob=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.split(',')[1]);f.onerror=no;f.readAsDataURL(blob)});
+
+async function load(){            // newest version of the works list, straight from the store
+  const head=(await api('/git/ref/heads/main')).object.sha;
+  const text=new TextDecoder().decode(bytes((await api('/contents/works.js?ref='+head)).content));
+  const m=text.match(/^([\s\S]*?)const WORKS=([\s\S]*?);\s*$/);
+  if(!m)throw new Stop('ملف الأعمال غير مفهوم. لم يتغير شيء.');
+  hero=m[1];works=JSON.parse(m[2]);return head;
+}
+async function commit(head,files,note){   // everything in one step: all of it is published, or nothing
+  const tree=[];let n=0;
+  for(const f of files){
+    if(f.gone){tree.push({path:f.path,mode:'100644',type:'blob',sha:null});continue}
+    if(f.text!==undefined){tree.push({path:f.path,mode:'100644',type:'blob',content:f.text});continue}
+    say(`جارٍ رفع الصور... ${++n} من ${files.filter(x=>x.blob).length}. لا تغلق الصفحة.`);
+    tree.push({path:f.path,mode:'100644',type:'blob',sha:(await api('/git/blobs',{content:await base64(f.blob),encoding:'base64'})).sha});
+  }
+  const base=(await api('/git/commits/'+head)).tree.sha;
+  const t=await api('/git/trees',{base_tree:base,tree});
+  const c=await api('/git/commits',{message:note,tree:t.sha,parents:[head]});
+  await api('/git/refs/heads/main',{sha:c.sha},'PATCH');
+}
+const listFile=ws=>({path:'works.js',text:hero+'const WORKS='+JSON.stringify(ws)+';\n'});
+const fileOf=(w,i)=>w.shots[i][2]||String(i+1).padStart(2,'0')+'.jpg';
+const coverOf=w=>w.cover||'cover.jpg';
+
+function showList(){
+  $('works').replaceChildren(...works.map(w=>{
+    const b=document.createElement('button'),i=new Image(),d=document.createElement('span'),t=document.createElement('b'),s=document.createElement('span');
+    b.type='button';b.className='work';i.src=`img/${w.id}/${coverOf(w)}`;i.alt='';i.loading='lazy';t.textContent=w.name;s.className='soft';
+    s.textContent=[w.city,w.year].filter(Boolean).join('، ');d.append(t,s);b.append(i,d);b.onclick=()=>open(w);return b}));
+  page('list');
+}
+function open(w){
+  now=w;dirty=false;say('');$('editTitle').textContent=w?'تعديل العمل':'عمل جديد';
+  $('name').value=w?w.name:'';$('city').value=w?w.city:'';$('year').value=w?w.year:String(new Date().getFullYear());
+  $('kind').value=w?w.kind:KINDS[0];$('did').value=w?w.did:'';$('del').hidden=!w;$('del').textContent='حذف هذا العمل من الموقع';$('del').dataset.sure='';
+  shots=w?w.shots.map((s,i)=>({w:s[0],h:s[1],file:fileOf(w,i),url:`img/${w.id}/${fileOf(w,i)}`})):[];
+  drawShots();page('edit');
+}
+function drawShots(){
+  $('shots').replaceChildren(...shots.map((s,i)=>{
+    const d=document.createElement('div'),im=new Image(),r=document.createElement('div'),a=document.createElement('button'),x=document.createElement('button');
+    d.className='shot';im.src=s.url;im.alt='صورة '+(i+1);a.type=x.type='button';
+    a.textContent=i?'اجعلها الغلاف':'الغلاف';a.disabled=!i;a.onclick=()=>{shots.unshift(...shots.splice(i,1));dirty=true;drawShots()};
+    x.textContent='إزالة';x.setAttribute('aria-label','إزالة صورة '+(i+1));x.onclick=()=>{shots.splice(i,1);dirty=true;drawShots()};
+    r.append(a,x);d.append(im,r);return d}));
+}
+// Redrawing makes the picture light and drops its hidden data (place, phone, date).
+function picture(blob){return new Promise((ok,no)=>{const u=URL.createObjectURL(blob),m=new Image();m.onload=()=>{ok(m);setTimeout(()=>URL.revokeObjectURL(u),0)};m.onerror=()=>{URL.revokeObjectURL(u);no()};m.src=u})}
+function draw(m,W,H,sx,sy,sw,sh,q){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.imageSmoothingQuality='high';g.drawImage(m,sx,sy,sw,sh,0,0,W,H);return new Promise((ok,no)=>c.toBlob(b=>{c.width=0;b?ok(b):no()},'image/jpeg',q))}
+async function shrink(file){const m=await picture(file),W=m.naturalWidth,H=m.naturalHeight,k=Math.min(1,1280/Math.max(W,H)),w=Math.round(W*k),h=Math.round(H*k);return{w,h,blob:await draw(m,w,h,0,0,W,H,.8)}}
+async function cover(blob){const m=await picture(blob),W=m.naturalWidth,H=m.naturalHeight,w=Math.min(W,H*4/3),h=w*3/4;return draw(m,720,540,(W-w)/2,(H-h)/2,w,h,.8)}
+
+$('files').onchange=async e=>{
+  const fs=[...e.target.files];e.target.value='';let bad=0,n=0;busy=true;$('save').disabled=true;
+  for(const f of fs){$('save').textContent=`تجهيز الصور ${++n} من ${fs.length}`;try{const s=await shrink(f);shots.push({...s,url:URL.createObjectURL(s.blob)});dirty=true}catch{bad++}}
+  busy=false;$('save').disabled=false;$('save').textContent='نشر في الموقع';drawShots();
+  if(bad)say(`${bad===1?'صورة واحدة لم تُفتح':bad+' صور لم تُفتح'} لأن هاتفك لا يقرأ صيغتها هنا. في هاتف سامسونج: إعدادات الكاميرا، ثم خيارات الصور المتقدمة، وأوقف «صور عالية الكفاءة»، ثم صوّر من جديد.`,true);
+};
+async function run(work){
+  if(busy)return;busy=true;$('save').disabled=$('del').disabled=true;
+  try{await work()}catch(e){say(e instanceof Stop?e.message:'حدث خطأ غير متوقع. لم يتغير شيء في الموقع.',true)}
+  busy=false;$('save').disabled=$('del').disabled=false;
+}
+$('save').onclick=()=>run(async()=>{
+  const v=i=>$(i).value.trim();
+  if(!v('name'))throw new Stop('اكتب اسم العمل.');
+  if(!shots.length)throw new Stop('اختر صورة واحدة على الأقل.');
+  say('جارٍ النشر...');
+  const head=await load(),old=now&&works.find(w=>w.id===now.id);
+  if(now&&!old)throw new Stop('هذا العمل حُذف من جهاز آخر.');
+  const stamp=Date.now().toString(36),id=old?old.id:'w'+stamp,files=[];
+  const w={id,name:v('name'),city:v('city'),year:v('year'),kind:$('kind').value,did:v('did'),shots:shots.map((s,i)=>[s.w,s.h,s.file||`${stamp}-${i+1}.jpg`])};
+  shots.forEach((s,i)=>{if(s.blob)files.push({path:`img/${id}/${w.shots[i][2]}`,blob:s.blob})});
+  const same=old&&fileOf(old,0)===w.shots[0][2];
+  if(same){if(old.cover)w.cover=old.cover}
+  else{
+    const src=shots[0].blob||new Blob([bytes((await api('/git/blobs/'+(await api(`/contents/img/${id}/${shots[0].file}?ref=${head}`)).sha)).content)],{type:'image/jpeg'});
+    w.cover=`cover-${stamp}.jpg`;files.push({path:`img/${id}/${w.cover}`,blob:await cover(src)});
+    if(old)files.push({path:`img/${id}/${coverOf(old)}`,gone:true});
+  }
+  if(old){const keep=new Set(w.shots.map(s=>s[2]));old.shots.forEach((s,i)=>{if(!keep.has(fileOf(old,i)))files.push({path:`img/${id}/${fileOf(old,i)}`,gone:true})})}
+  const next=old?works.map(x=>x.id===id?w:x):[w,...works];
+  await commit(head,[...files,listFile(next)],old?'Edit work':'Add work');
+  works=next;dirty=false;showList();say('تم النشر. يظهر في الموقع بعد دقيقة أو دقيقتين.');
+});
+$('del').onclick=()=>{
+  const b=$('del');if(!b.dataset.sure){b.dataset.sure='1';b.textContent='متأكد؟ اضغط مرة ثانية للحذف';return}
+  run(async()=>{
+    say('جارٍ الحذف...');const head=await load(),old=works.find(w=>w.id===now.id);
+    if(old){const next=works.filter(w=>w!==old);
+      await commit(head,[...old.shots.map((s,i)=>({path:`img/${old.id}/${fileOf(old,i)}`,gone:true})),{path:`img/${old.id}/${coverOf(old)}`,gone:true},listFile(next)],'Remove work');works=next}
+    dirty=false;showList();say('حُذف العمل من الموقع.');
+  });
+};
+async function enter(k,typed){
+  key=k;$('enter').disabled=true;say('جارٍ الدخول...');
+  try{await load();if(typed)localStorage.setItem(KEY,k);say('');showList()}
+  catch(e){page('login');say(e instanceof Stop?e.message:'حدث خطأ. أعد المحاولة.',true)}
+  $('enter').disabled=false;
+}
+$('enter').onclick=()=>{const k=$('key').value.trim();if(!k)return say('الصق المفتاح أولًا.',true);$('key').value='';enter(k,true)};
+$('out').onclick=()=>{if(busy)return;localStorage.removeItem(KEY);key='';say('');page('login')};
+$('add').onclick=()=>open(null);
+$('back').onclick=()=>{if(busy)return;if(dirty&&!confirm('لم تنشر التغييرات. هل تريد الخروج بدون حفظ؟'))return;dirty=false;say('');showList()};
+$('edit').addEventListener('input',e=>{if(e.target.id!=='files')dirty=true});
+addEventListener('beforeunload',e=>{if(dirty||busy)e.preventDefault()});
+$('kind').replaceChildren(...KINDS.map(k=>new Option(k)));
+$('cities').replaceChildren(...['خميس مليانة','عين الدفلى','مليانة','العطاف','الغروس','أغريب','العوانة','سيدي عبد الله','بابا حسن'].map(c=>new Option(c)));
+$('quick').replaceChildren(...QUICK.map(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>{const d=$('did');d.value=(d.value.trim()+' '+q).trim();dirty=true};return b}));
+const saved=localStorage.getItem(KEY);saved?enter(saved):page('login');
+}
+</script>
+</body>
+</html>
