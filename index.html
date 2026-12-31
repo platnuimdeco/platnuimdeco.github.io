@@ -6,10 +6,10 @@
 <title>Platnuim Deco | ديكور داخلي وواجهات محلات</title>
 <link rel="preload" as="image" href="img/hero1m.jpg" media="(max-width:600px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero1.jpg" media="(min-width:600.1px)" fetchpriority="high">
-<meta name="description" content="أعمال Platnuim Deco: ديكور داخلي، أسقف وإضاءة، جدران تلفاز وواجهات محلات في الجزائر.">
+<meta name="description" content="Platnuim Deco، ديكور داخلي وواجهات محلات في الجزائر منذ 2014: أسقف وإضاءة، جدران تلفاز، منازل ومحلات.">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--ink:#171615;--soft:#66625d;--tint:#f4f2ef}
 *{box-sizing:border-box;min-width:0}
@@ -34,18 +34,56 @@ header img{width:clamp(210px,30vw,320px);height:auto}
 .hero>img{opacity:0;transition:opacity 1.6s ease}
 .hero>img.on{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.55),rgb(0 0 0/.12) 45%,rgb(0 0 0/.68))}
-.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.25;font-weight:600;color:rgb(255 255 255/.94);text-shadow:0 1px 18px rgb(0 0 0/.45)}
-.hero p{margin:12px auto 26px;font-size:18px;max-width:34ch;color:rgb(255 255 255/.9);text-shadow:0 1px 12px rgb(0 0 0/.5)}
+.hero h1{text-wrap:balance;font-size:clamp(32px,6vw,54px);line-height:1.25;font-weight:600;color:rgb(255 255 255/.94);text-shadow:0 1px 18px rgb(0 0 0/.45)}
+.hero p{margin:4px 0 0}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-#works{padding-block:clamp(36px,5vw,72px);max-width:1320px;margin:auto}
+#about{max-width:54ch;margin:14px auto 26px;font-size:14px;line-height:1.7;color:rgb(255 255 255/.92);text-shadow:0 1px 12px rgb(0 0 0/.6)}
+#about h2{font-size:14px;font-weight:600}
+#calc{background:var(--tint);padding-block:clamp(36px,5vw,72px)}
+#calc h2,#cf{max-width:680px;margin-inline:auto}
+fieldset{border:0;margin:26px 0 0;padding:0}
+legend{padding:0;margin-bottom:10px;font-weight:600;font-size:18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;flex:1 1 150px}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt span{display:grid;align-content:center;min-height:54px;padding:8px 16px;border-radius:4px;border:1.5px solid #cfcac4;background:#fff}
+.opt small{font-size:14px;color:var(--soft)}
+.opt input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt input:checked+span small{color:#d5d1cc}
+.opt input:focus-visible+span{outline:3px solid #8a8580;outline-offset:3px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+#elec{margin-top:14px}.one{grid-column:1/-1}
+.num{display:grid;gap:4px;align-content:end}
+.in{display:flex;align-items:center;border:1.5px solid #cfcac4;border-radius:4px;background:#fff;padding-inline:14px}
+.in:focus-within{outline:3px solid #8a8580;outline-offset:2px}
+.in input{flex:1;width:100%;min-height:50px;border:0;outline:0;background:none;font:inherit;font-size:18px;color:inherit}
+.in i{font-style:normal;color:var(--soft)}
+#sum{margin-top:30px;border-top:2px solid var(--ink);padding-top:16px}
+#sum ul{list-style:none;margin:0 0 14px;padding:0}
+#sum li{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
+#sum li b{font-weight:600;white-space:nowrap}
+.total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;font-weight:700;font-size:24px}
+.note{color:var(--soft);font-size:15px;margin:6px 0 16px}
+.num small{color:var(--soft);font-size:14px}
+#sum h3{font-size:17px;margin-top:18px}
+#sum ol{margin:6px 0 18px;padding-inline-start:22px}
+#sum ol li{display:list-item;padding:2px 0}
+#sum .btn{width:100%}
+.shop{display:grid;grid-template-columns:150px 1fr;gap:28px;max-width:1320px;margin:auto;padding-block:26px clamp(36px,5vw,72px)}
+#services{position:sticky;top:12px;align-self:start}
+#services h2,#works h2{font-size:22px}
+.strip{display:grid;gap:6px;margin-top:10px}
+.strip a{position:relative;display:block;height:clamp(44px,(100vh - 130px)/9,84px);border-radius:4px;overflow:hidden;background:#ebe8e4}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip span{position:absolute;inset:auto 0 0;padding:3px 7px;background:rgb(0 0 0/.5);color:#fff;font-size:13px;line-height:1.35;font-weight:600}
 h2{font-size:clamp(28px,4vw,40px);line-height:1.3}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
 .tabs button{min-height:44px;padding:0 18px;border-radius:4px;border:1.5px solid #d8d4cf;background:#fff;color:var(--ink)}
 .tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:28px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px 14px}
 .card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:#ebe8e4}
-.card h3{font-size:18px;margin-top:12px;line-height:1.4}
-.card p{color:var(--soft);font-size:15px}
+.card h3{font-size:15px;margin-top:8px;line-height:1.4}
+.card p{font-size:13px}
 .card:hover h3{text-decoration:underline;text-underline-offset:5px}
 #album{max-width:1100px;margin:auto;padding-block:20px 56px}
 #album .back{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600}
@@ -69,11 +107,13 @@ header img,.inside header img{width:190px}
 .hero>img{height:102vw}
 .hero::after{top:-1px;height:calc(102vw + 3px);background:linear-gradient(var(--ink),rgb(23 22 21/0) 14%,rgb(23 22 21/0) 50%,var(--ink))}
 .hero h1{font-size:clamp(25px,7.6vw,31px)}
-.hero p{font-size:16px;margin:8px auto 20px}
+#about{font-size:13px;margin:8px auto 18px}
 .hero .btn{padding:0 20px}
-.tabs{gap:6px;margin:14px 0 20px}.tabs button{padding:0 13px;font-size:15px}
-.grid{grid-template-columns:1fr 1fr;gap:22px 12px}
-.card h3{font-size:16px;margin-top:8px}.card p{font-size:14px}.card p:last-child{display:none}
+.tabs{gap:5px;margin:10px 0 12px}.tabs button{padding:0 9px;font-size:12.5px}
+.shop{grid-template-columns:92px 1fr;gap:12px;padding-inline:12px}#services h2,#works h2{font-size:17px}.strip span{font-size:11px;padding:2px 5px}
+.grid{grid-template-columns:1fr 1fr;gap:14px 8px}
+.card img{aspect-ratio:1}.card h3{font-size:13px;margin-top:6px}.card p{font-size:12px}
+.tabs button{min-height:40px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img{transition:none}}
 </style>
@@ -85,14 +125,45 @@ header img,.inside header img{width:190px}
   <section class="hero pad">
     <div>
       <h1>ديكور داخلي وواجهات محلات</h1>
-      <p>أسقف وإضاءة، جدران تلفاز، منازل ومحلات في عدة ولايات.</p>
-      <div class="row"><a class="btn main" href="#works">شاهد أعمالنا</a><a class="btn line" href="#contact">اتصل بنا</a></div>
+      <div id="about">
+        <h2>من نحن</h2>
+        <p>شركة تأسست عام 2014، بخبرة أكثر من 12 عامًا في الأسقف والواجهات والكهرباء. نعمل في الجزائر العاصمة وما جاورها، وننتقل إلى جميع الولايات.</p>
+      </div>
+      <div class="row"><a class="btn main" href="#works">شاهد أعمالنا</a><a class="btn line" href="#calc">احسب السعر</a></div>
     </div>
   </section>
-  <section id="works" class="pad">
+  <div class="shop pad">
+  <section id="services">
+    <h2>خدماتنا</h2>
+    <div class="strip">
+      <a href="#a01"><img src="img/s1.jpg" alt="" width="320" height="240"><span>الأسقف</span></a>
+      <a href="#a19"><img src="img/s2.jpg" alt="" width="320" height="240"><span>الواجهات</span></a>
+      <a href="#a11"><img src="img/s3.jpg" alt="" width="320" height="240"><span>الكهرباء والإضاءة</span></a>
+      <a href="#a19"><img src="img/s4.jpg" alt="" width="320" height="240"><span>تهيئة المحلات</span></a>
+      <a href="#works"><img src="img/s5.jpg" alt="" width="320" height="240"><span>تغليف الحائط والفواصل</span></a>
+      <a href="#a02"><img src="img/s6.jpg" alt="" width="320" height="240"><span>جدران التلفاز</span></a>
+      <a href="#a01"><img src="img/s7.jpg" alt="" width="320" height="240"><span>بديل الخشب والرخام</span></a>
+      <a href="#a01"><img src="img/s8.jpg" alt="" width="320" height="240"><span>ورق الجدران</span></a>
+      <a href="#a18"><img src="img/s9.jpg" alt="" width="320" height="240"><span>أرضيات Gerflex</span></a>
+    </div>
+  </section>
+  <section id="works">
     <h2>أعمالنا</h2>
     <div class="tabs" id="tabs"></div>
     <div class="grid" id="grid"></div>
+  </section>
+  </div>
+  <section id="calc" class="pad">
+    <h2>احسب السعر</h2>
+    <form id="cf">
+      <fieldset><legend>ماذا تريد؟</legend><div class="opts"><label class="opt"><input type="radio" name="mode" value="full" checked><span>العمل مع المواد</span></label><label class="opt"><input type="radio" name="mode" value="work"><span>العمل فقط<small>المواد عليك</small></span></label></div></fieldset>
+      <fieldset><legend>نوع البلاكة</legend><div class="opts"><label class="opt"><input type="radio" name="plate" value="standard" checked><span>ستاندار<small>للغرف والصالون</small><small data-p="plate.standard"></small></span></label><label class="opt"><input type="radio" name="plate" value="hydro"><span>هيدروفيج<small>للحمام والمطبخ</small><small data-p="plate.hydro"></small></span></label><label class="opt"><input type="radio" name="plate" value="guardex"><span>غاردكس سقف<small>أسقف الخارج</small><small data-p="plate.guardex"></small></span></label><label class="opt"><input type="radio" name="plate" value="facade"><span>غاردكس واجهة<small>واجهات المحلات والمنازل</small><small data-p="plate.facade"></small></span></label></div></fieldset>
+      <fieldset><legend id="dimT">أبعاد الغرفة</legend><div class="nums"><label class="num"><span>الطول</span><span class="in"><input name="len" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="num"><span id="widT">العرض</span><span class="in"><input name="wid" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label></div></fieldset>
+      <fieldset><legend>الديكور بالمتر الخطي</legend><div class="nums"><label class="num" id="rid"><span>كاش ريدو <small data-p="rideau"></small></span><span class="in"><input name="rideau" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="num"><span>صندوق الإنارة المخفية <small data-p="box"></small></span><span class="in"><input name="box" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label></div></fieldset>
+      <fieldset><legend>من يقوم بالكهرباء؟</legend><div class="opts"><label class="opt"><input type="radio" name="elec" value="no" checked><span>عندي كهربائي</span></label><label class="opt"><input type="radio" name="elec" value="yes"><span>أنتم</span></label></div>
+        <div class="nums" id="elec" hidden><label class="num"><span>سبوت <small data-p="spot"></small></span><span class="in"><input name="spot" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>حبة</i></span></label><label class="num"><span>إنارة مخفية <small data-p="hidden"></small></span><span class="in"><input name="hidden" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="num"><span>ليد بروفايل <small data-p="led"></small></span><span class="in"><input name="led" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="num"><span>تراك لايت <small data-p="track"></small></span><span class="in"><input name="track" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="opt one"><input type="checkbox" name="remote"><span>تحكم عن بعد في الإضاءة<small data-p="remote"></small></span></label></div></fieldset>
+      <div id="sum" aria-live="polite"></div>
+    </form>
   </section>
 </main>
 
@@ -115,6 +186,7 @@ header img,.inside header img{width:190px}
 </footer>
 
 <script src="works.js"></script>
+<script src="prices.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -129,7 +201,7 @@ const pics=n=>n===1?'صورة واحدة':n===2?'صورتان':n<=10?n+' صور'
 const info=w=>[w.city,w.year].filter(Boolean).join('، ');
 function list(){
   $('tabs').innerHTML=kinds.map(k=>`<button type="button" aria-pressed="${k===kind}">${k}</button>`).join('');
-  $('grid').innerHTML=WORKS.filter(w=>kind==='الكل'||w.kind===kind).map(w=>`<a class="card" href="#${w.id}"><img src="img/${w.id}/${w.cover||'cover.jpg'}" alt="${esc(w.name)}" loading="lazy" width="720" height="540"><h3>${esc(w.name)}</h3><p class="where">${esc(info(w))}</p><p>${esc(w.did)}</p></a>`).join('');
+  $('grid').innerHTML=WORKS.filter(w=>kind==='الكل'||w.kind===kind).map(w=>`<a class="card" href="#${w.id}"><img src="img/${w.id}/${w.cover||'cover.jpg'}" alt="${esc(w.name)}" loading="lazy" width="720" height="540"><h3>${esc(w.name)}</h3><p class="where">${esc(info(w))}</p></a>`).join('');
 }
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.textContent;list()}};
 function show(){
@@ -150,6 +222,25 @@ pic[0].onload=pic[0].onerror=()=>{for(let i=1;i<pic.length;i++)load(i)};
 pic[0].className='on';load(0);box.prepend(...pic);
 let at=0;
 if(pic.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const n=(at+1)%pic.length;if(!pic[n].complete||!pic[n].naturalWidth)return;pic[at].className='';pic[n].className='on';at=n},5000);
+// Price calculator. The prices are in prices.js; while one that is needed is missing, no total is shown.
+const F=$('cf'),NF=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+const val=n=>{const t=F.elements[n].value.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[,،٫]/g,'.').trim(),v=/^\d*\.?\d+$|^\d+\.$/.test(t)?parseFloat(t):0;return Math.min(v,10000)};
+function calc(){
+  const o=n=>F.elements[n].value,yes=o('elec')==='yes',k=o('mode')==='full'?'full':'work';
+  $('elec').hidden=!yes;
+  const fac=o('plate')==='facade';
+  $('dimT').textContent=fac?'أبعاد الواجهة':'أبعاد الغرفة';$('widT').textContent=fac?'الارتفاع':'العرض';$('rid').hidden=fac;
+  F.querySelectorAll('[data-p]').forEach(e=>{const n=e.dataset.p,p=(n.startsWith('plate.')?PRICES.plate[n.slice(6)]:PRICES[n])[k];e.textContent=p>0?NF.format(p)+' دج '+(n.startsWith('plate.')?'للمتر المربع':n==='spot'?'للحبة':n==='remote'?'':'للمتر'):''});
+  const area=Math.round(val('len')*val('wid')*100)/100;
+  const L=[[{standard:'سقف ستاندار',hydro:'سقف هيدروفيج',guardex:'سقف غاردكس',facade:'واجهة غاردكس'}[o('plate')],area,'م²',PRICES.plate[o('plate')]],['كاش ريدو',fac?0:val('rideau'),'متر',PRICES.rideau],['صندوق الإنارة المخفية',val('box'),'متر',PRICES.box]];
+  if(yes){L.push(['سبوت',Math.round(val('spot')),'حبة',PRICES.spot],['إنارة مخفية',val('hidden'),'متر',PRICES.hidden],['ليد بروفايل',val('led'),'متر',PRICES.led],['تراك لايت',val('track'),'متر',PRICES.track]);if(F.elements.remote.checked)L.push(['تحكم عن بعد في الإضاءة',1,'',PRICES.remote])}
+  const use=L.filter(l=>l[1]>0);
+  if(!area){$('sum').innerHTML=`<p class="note">${fac?'اكتب طول الواجهة وارتفاعها':'اكتب طول الغرفة وعرضها'} ليظهر الحساب.</p>`;return}
+  const priced=use.every(l=>l[3]&&l[3][k]>0),qty=l=>l[2]?NF.format(l[1])+' '+l[2]:'نعم',total=priced?Math.round(use.reduce((t,l)=>t+l[1]*l[3][k],0)):0;
+  const msg=[fac?'السلام عليكم، أريد سعر واجهة:':'السلام عليكم، أريد سعر سقف غرفة:',k==='full'?'العمل مع المواد':'العمل فقط',`الأبعاد: ${NF.format(val('len'))} × ${NF.format(val('wid'))} متر`,...use.map(l=>l[0]+': '+qty(l)),yes?'الكهرباء: أنتم':'الكهرباء: عندي كهربائي',...(priced?['السعر التقريبي في الموقع: '+NF.format(total)+' دج']:[])].join('\n');
+  $('sum').innerHTML='<ul>'+use.map(l=>`<li><span>${l[0]}${priced&&l[2]?'، '+qty(l):''}</span><b>${priced?NF.format(Math.round(l[1]*l[3][k]))+' دج':qty(l)}</b></li>`).join('')+'</ul>'+(priced?`<p class="total"><span>السعر الإجمالي ${fac?'للواجهة':'للغرفة'}</span><span>${NF.format(total)} دج</span></p><p class="note">سعر تقريبي. السعر النهائي بعد زيارة المكان.</p>`:'<p class="note">أرسل لنا هذا الحساب ونجيبك بالسعر الإجمالي.</p>')+'<h3>كيف نعمل؟</h3><ol><li>نحجز معك موعدًا.</li><li>نزور المكان ونقيّم العمل.</li><li>بعد موافقتك الأولية نبدأ الأشغال.</li></ol>'+`<a class="btn dark" target="_blank" rel="noopener" href="${wa(msg)}">أرسل الحساب على واتساب</a>`;
+}
+F.oninput=calc;F.onsubmit=e=>e.preventDefault();calc();
 addEventListener('hashchange',show);
 list();show();
 }
