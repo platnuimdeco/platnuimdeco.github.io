@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Platnuim Deco | ديكور داخلي وواجهات محلات</title>
+<title>Platnuim Deco | الديكور الداخلي وواجهات المحلات</title>
 <link rel="preload" as="image" href="img/hero1m.jpg" media="(max-width:600px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero1.jpg" media="(min-width:600.1px)" fetchpriority="high">
-<meta name="description" content="Platnuim Deco، ديكور داخلي وواجهات محلات في الجزائر منذ 2014: أسقف وإضاءة، جدران تلفاز، منازل ومحلات.">
+<meta name="description" content="Platnuim Deco، الديكور الداخلي وواجهات المحلات في الجزائر منذ 2014: أسقف وإضاءة، جدران تلفاز، منازل ومحلات. Décoration et revêtement intérieur, extérieur et façades en Algérie.">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
@@ -39,6 +39,8 @@ header img{width:clamp(210px,30vw,320px);height:auto}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 #about{max-width:54ch;margin:14px auto 26px;font-size:14px;line-height:1.7;color:rgb(255 255 255/.92);text-shadow:0 1px 12px rgb(0 0 0/.6)}
 #about h2{font-size:14px;font-weight:600}
+#about .fr{margin-top:12px}
+.hero .sub{margin:8px auto 0;font-size:clamp(16px,2.2vw,22px);line-height:1.45;text-wrap:balance;text-shadow:0 1px 14px rgb(0 0 0/.55)}
 #calc{background:var(--tint);padding-block:clamp(36px,5vw,72px)}
 #calc h2,#cf{max-width:680px;margin-inline:auto}
 fieldset{border:0;margin:26px 0 0;padding:0}
@@ -69,11 +71,11 @@ legend{padding:0;margin-bottom:10px;font-weight:600;font-size:18px}
 #sum ol{margin:6px 0 18px;padding-inline-start:22px}
 #sum ol li{display:list-item;padding:2px 0}
 #sum .btn{width:100%}
-.shop{display:grid;grid-template-columns:150px 1fr;gap:28px;max-width:1320px;margin:auto;padding-block:26px clamp(36px,5vw,72px)}
-#services{position:sticky;top:12px;align-self:start}
+.shop{max-width:1320px;margin:auto;padding-block:26px clamp(36px,5vw,72px)}
+#services{margin-bottom:28px}
 #services h2,#works h2{font-size:22px}
-.strip{display:grid;gap:6px;margin-top:10px}
-.strip a{position:relative;display:block;height:clamp(44px,(100vh - 130px)/9,84px);border-radius:4px;overflow:hidden;background:#ebe8e4}
+.strip{display:flex;gap:8px;overflow-x:auto;margin:10px calc(-1*max(5vw,16px)) 0;padding:3px max(5vw,16px) 10px;scrollbar-width:thin}
+.strip a{flex:1 0 128px;position:relative;height:96px;border-radius:4px;overflow:hidden;background:#ebe8e4}
 .strip img{width:100%;height:100%;object-fit:cover}
 .strip span{position:absolute;inset:auto 0 0;padding:3px 7px;background:rgb(0 0 0/.5);color:#fff;font-size:13px;line-height:1.35;font-weight:600}
 h2{font-size:clamp(28px,4vw,40px);line-height:1.3}
@@ -107,10 +109,10 @@ header img,.inside header img{width:190px}
 .hero>img{height:102vw}
 .hero::after{top:-1px;height:calc(102vw + 3px);background:linear-gradient(var(--ink),rgb(23 22 21/0) 14%,rgb(23 22 21/0) 50%,var(--ink))}
 .hero h1{font-size:clamp(25px,7.6vw,31px)}
-#about{font-size:13px;margin:8px auto 18px}
+#about{font-size:13px;margin:18px auto 20px}
 .hero .btn{padding:0 20px}
 .tabs{gap:5px;margin:10px 0 12px}.tabs button{padding:0 9px;font-size:12.5px}
-.shop{grid-template-columns:92px 1fr;gap:12px;padding-inline:12px}#services h2,#works h2{font-size:17px}.strip span{font-size:11px;padding:2px 5px}
+.shop{padding-inline:12px}#services{margin-bottom:20px}#services h2,#works h2{font-size:18px}.strip{margin-inline:-12px;padding-inline:12px}.strip a{flex:0 0 112px;height:84px}.strip span{font-size:12px;padding:3px 6px}
 .grid{grid-template-columns:1fr 1fr;gap:14px 8px}
 .card img{aspect-ratio:1}.card h3{font-size:13px;margin-top:6px}.card p{font-size:12px}
 .tabs button{min-height:40px}
@@ -124,10 +126,15 @@ header img,.inside header img{width:190px}
 <main id="home">
   <section class="hero pad">
     <div>
-      <h1>ديكور داخلي وواجهات محلات</h1>
+      <h1>الديكور الداخلي وواجهات المحلات</h1>
+      <p class="fr sub" lang="fr" dir="ltr">Décoration et revêtement intérieur, extérieur et façades</p>
       <div id="about">
         <h2>من نحن</h2>
         <p>شركة تأسست عام 2014، بخبرة أكثر من 12 عامًا في الأسقف والواجهات والكهرباء. نعمل في الجزائر العاصمة وما جاورها، وننتقل إلى جميع الولايات.</p>
+        <div class="fr" lang="fr" dir="ltr">
+          <h2>Qui sommes-nous</h2>
+          <p>Entreprise fondée en 2014, avec plus de 12 ans d’expérience dans les plafonds, les façades et l’électricité. Nous travaillons à Alger et ses environs, et nous nous déplaçons dans toutes les wilayas.</p>
+        </div>
       </div>
       <div class="row"><a class="btn main" href="#works">شاهد أعمالنا</a><a class="btn line" href="#calc">احسب السعر</a></div>
     </div>
@@ -135,7 +142,7 @@ header img,.inside header img{width:190px}
   <div class="shop pad">
   <section id="services">
     <h2>خدماتنا</h2>
-    <div class="strip">
+    <div class="strip" tabindex="0" role="region" aria-label="خدماتنا">
       <a href="#a01"><img src="img/s1.jpg" alt="" width="320" height="240"><span>الأسقف</span></a>
       <a href="#a19"><img src="img/s2.jpg" alt="" width="320" height="240"><span>الواجهات</span></a>
       <a href="#a11"><img src="img/s3.jpg" alt="" width="320" height="240"><span>الكهرباء والإضاءة</span></a>
