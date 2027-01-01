@@ -7,6 +7,17 @@
 <link rel="preload" as="image" href="img/hero1m.jpg" media="(max-width:600px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero1.jpg" media="(min-width:600.1px)" fetchpriority="high">
 <meta name="description" content="Platnuim Deco، الديكور الداخلي وواجهات المحلات في الجزائر منذ 2014: أسقف وإضاءة، جدران تلفاز، منازل ومحلات. Décoration et revêtement intérieur, extérieur et façades en Algérie.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Platnuim Deco">
+<meta property="og:title" content="Platnuim Deco | الديكور الداخلي وواجهات المحلات">
+<meta property="og:description" content="أسقف وإضاءة، جدران تلفاز، منازل ومحلات. شاهد أعمالنا واحسب السعر.">
+<meta property="og:url" content="https://platnuimdeco.github.io/">
+<meta property="og:image" content="https://platnuimdeco.github.io/img/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_DZ">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
@@ -100,13 +111,40 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.3}
 .pair figure{flex:1;margin:0}
 .pair img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px;background:#ebe8e4}
 .pair figcaption{text-align:center;font-size:14px;font-weight:600;padding-top:4px}
-#more{text-align:center;margin-top:22px}#more .btn{background:#fff;color:var(--ink);border-color:var(--ink)}
+.part+.part{margin-top:44px}
+.age{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;font-size:20px;border-top:2px solid var(--ink);padding-top:10px;margin-bottom:14px}
+.age small{font-size:16px;font-weight:400;color:var(--soft)}
+.more{text-align:center;margin-top:22px}.more .btn{background:#fff;color:var(--ink);border-color:var(--ink)}
 #album .ask{margin-top:18px;text-align:center}
+#videos{margin-bottom:28px}#videos h2{font-size:22px}
+.vids a{flex:0 0 138px;height:184px}
+.vids i{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:rgb(23 22 21/.85);border:2px solid #fff}
+.vids i::after{content:"";position:absolute;left:16px;top:11px;border-left:15px solid #fff;border-block:10px solid transparent}
+.vids .all{display:grid;place-items:center;text-align:center;padding:8px;background:var(--ink);color:#fff;font-size:15px;font-weight:600}
+#player{border:0;padding:0;background:none;width:min(92vw,calc((100vh - 110px)*9/16),420px);color:#fff}
+#player::backdrop{background:rgb(0 0 0/.85)}
+#player button{display:block;width:100%;min-height:48px;margin-bottom:8px;border:1.5px solid #fff;border-radius:4px;background:var(--ink);color:#fff;font-weight:600}
+#player div{aspect-ratio:9/16;background:#000}
+#player iframe{display:block;width:100%;height:100%;border:0}
+#steps{max-width:1320px;margin:auto;padding-block:clamp(36px,5vw,72px)}
+#steps ol{list-style:none;counter-reset:n;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+#steps li{counter-increment:n;border-top:2px solid var(--ink);padding-top:12px}
+#steps li::before{content:counter(n);display:block;font-size:26px;font-weight:700;line-height:1.3}
+#steps b{display:block;font-weight:600;font-size:17px}
+#steps li span{color:var(--soft);font-size:15px}
+#wa{position:fixed;z-index:9;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:54px;padding:0 20px;border-radius:27px;background:var(--ink);color:#fff;border:1.5px solid #fff;font-weight:600;box-shadow:0 2px 12px rgb(0 0 0/.3);transition:opacity .2s,visibility .2s}
+#wa svg{width:28px;height:28px;flex:none}
+#wa.off{opacity:0;visibility:hidden}
 #contact{background:var(--ink);color:#fff;text-align:center;padding-block:clamp(40px,6vw,80px)}
 #contact h2{margin-bottom:22px}
 .phones{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:center;margin-top:28px}
 .phones a{min-height:44px;font-size:18px}
 .phones b{direction:ltr;unicode-bidi:isolate;display:block;font-size:22px}
+.social{display:flex;gap:12px;justify-content:center;margin-top:14px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgb(255 255 255/.8);background:rgb(0 0 0/.3);color:#fff}
+.social svg{width:21px;height:21px}
+#count{margin-top:30px;font-size:14px;color:rgb(255 255 255/.8)}
+#count b{font-size:16px;color:#fff}
 [hidden]{display:none!important}
 @media(max-width:600px){
 .shots{columns:1}
@@ -118,12 +156,17 @@ header img,.inside header img{width:190px}
 .hero h1{font-size:clamp(25px,7.6vw,31px)}
 #about{font-size:13px;margin:18px auto 20px}
 #idea{top:auto;bottom:calc(100% - 74vw)}
-.hero .btn{padding:0 20px}
+.hero .row{gap:7px;flex-wrap:nowrap}.hero .btn{flex:1 1 auto;padding:0 6px;font-size:14px;white-space:nowrap}
 .tabs{gap:5px;margin:10px 0 12px}.tabs button{padding:0 9px;font-size:12.5px}
 .shop{padding-inline:12px}#services{margin-bottom:20px}#services h2,#works h2{font-size:18px}.strip{margin-inline:-12px;padding-inline:12px}.strip a{flex:0 0 112px;height:84px}.strip span{font-size:12px;padding:3px 6px}
 .grid{grid-template-columns:1fr 1fr;gap:14px 8px}
 .card img{aspect-ratio:1}.card h3{font-size:13px;margin-top:6px}.card p{font-size:12px}
 .tabs button{min-height:40px}
+#videos{margin-bottom:20px}#videos h2{font-size:18px}.vids a{flex:0 0 112px;height:150px}.vids .all{font-size:13px}
+#steps ol{grid-template-columns:1fr;gap:0;margin-top:14px}
+#steps li{display:grid;grid-template-columns:38px 1fr;border-top:1px solid #d8d4cf;padding-block:12px}
+#steps li::before{grid-row:1/3}
+#wa{width:56px;height:56px;padding:0;justify-content:center;border-radius:50%}#wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#wa.up{bottom:auto;top:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img{transition:none}}
 </style>
@@ -137,6 +180,11 @@ header img,.inside header img{width:190px}
     <div>
       <h1>الديكور الداخلي وواجهات المحلات</h1>
       <p class="fr sub" lang="fr" dir="ltr">Décoration et revêtement intérieur, extérieur et façades</p>
+      <div class="social">
+        <a href="https://www.facebook.com/Platnuimdeco" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 22v-8.200h2.800l.4-3.300h-3.200V8.400c0-1 .3-1.600 1.600-1.600h1.700V3.900c-.3 0-1.300-.1-2.500-.1-2.500 0-4.200 1.500-4.200 4.300v2.400H7.400v3.300h2.800V22z"/></svg></a>
+        <a href="https://www.tiktok.com/@platnuimdecoplus" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.300 2.500c.3 2.300 1.700 3.900 4 4.100v3.200c-1.500 0-2.800-.4-4-1.200v6.600c0 4-2.900 6.300-6 6.300-3.400 0-6.100-2.700-6.100-6 0-3.700 3.100-6.500 7-6v3.300c-1.900-.5-3.600.8-3.600 2.600 0 1.500 1.200 2.700 2.700 2.700 1.600 0 2.700-1.200 2.700-2.900V2.500z"/></svg></a>
+        <a href="https://www.instagram.com/platnuimdecoplus/" target="_blank" rel="noopener" aria-label="إنستغرام"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.900"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/></g><circle cx="17.200" cy="6.800" r="1.200" fill="currentColor"/></svg></a>
+      </div>
       <div id="about">
         <h2>من نحن</h2>
         <p>شركة تأسست عام 2014، بخبرة أكثر من 12 عامًا في الأسقف والواجهات والكهرباء. نعمل في الجزائر العاصمة وما جاورها، وننتقل إلى جميع الولايات.</p>
@@ -145,7 +193,7 @@ header img,.inside header img{width:190px}
           <p>Entreprise fondée en 2014, avec plus de 12 ans d’expérience dans les plafonds, les façades et l’électricité. Nous travaillons à Alger et ses environs, et nous nous déplaçons dans toutes les wilayas.</p>
         </div>
       </div>
-      <div class="row"><a class="btn main" href="#works">شاهد أعمالنا</a><a class="btn line" href="#calc">احسب السعر</a></div>
+      <div class="row"><a class="btn main" href="#works">شاهد أعمالنا</a><a class="btn line" href="#calc">احسب السعر</a><a class="btn line" href="#steps">كيف نعمل؟</a></div>
     </div>
   </section>
   <div class="shop pad">
@@ -163,11 +211,24 @@ header img,.inside header img{width:190px}
       <a href="#a18"><img src="img/s9.jpg" alt="" width="320" height="240"><span>أرضيات Gerflex</span></a>
     </div>
   </section>
+  <section id="videos">
+    <h2>فيديوهاتنا</h2>
+    <div class="strip vids" tabindex="0" role="region" aria-label="فيديوهاتنا">
+      <a href="https://www.tiktok.com/@platnuimdecoplus/video/7694801487909719303" target="_blank" rel="noopener"><img src="img/v1.jpg" alt="" width="270" height="360"><i></i><span>واجهة محل</span></a>
+      <a href="https://www.tiktok.com/@platnuimdecoplus/video/7720271397247028488" target="_blank" rel="noopener"><img src="img/v2.jpg" alt="" width="270" height="360"><i></i><span>محل PORTOFINO</span></a>
+      <a href="https://www.facebook.com/reel/1312090270883191/" target="_blank" rel="noopener" data-reel="1312090270883191"><img src="img/v3.jpg" alt="" width="270" height="360"><i></i><span>تركيب الإضاءة</span></a>
+      <a href="https://www.tiktok.com/@platnuimdecoplus/video/7465086359854664965" target="_blank" rel="noopener"><img src="img/v4.jpg" alt="" width="270" height="360"><i></i><span>جدار خشب ورخام</span></a>
+      <a href="https://www.facebook.com/reel/3513059292175403/" target="_blank" rel="noopener" data-reel="3513059292175403"><img src="img/v5.jpg" alt="" width="270" height="360"><i></i><span>تغليف بالخشب</span></a>
+      <a href="https://www.tiktok.com/@platnuimdecoplus/video/7707033088441781522" target="_blank" rel="noopener"><img src="img/v6.jpg" alt="" width="270" height="360"><i></i><span>إضاءة في السقف</span></a>
+      <a href="https://www.facebook.com/reel/1800664091243500/" target="_blank" rel="noopener" data-reel="1800664091243500"><img src="img/v7.jpg" alt="" width="270" height="360"><i></i><span>فريق العمل</span></a>
+      <a class="all" href="https://www.facebook.com/Platnuimdeco/reels/" target="_blank" rel="noopener">كل الريلز<br>على فيسبوك</a>
+      <a class="all" href="https://www.tiktok.com/@platnuimdecoplus" target="_blank" rel="noopener">كل الفيديوهات<br>على تيك توك</a>
+    </div>
+  </section>
   <section id="works">
     <h2>أعمالنا</h2>
     <div class="tabs" id="tabs"></div>
-    <div class="grid" id="grid"></div>
-    <div id="more" hidden><button type="button" class="btn"></button></div>
+    <div id="lists"></div>
   </section>
   </div>
   <section id="calc" class="pad">
@@ -181,6 +242,16 @@ header img,.inside header img{width:190px}
         <div class="nums" id="elec" hidden><label class="num"><span>سبوت <small data-p="spot"></small></span><span class="in"><input name="spot" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>حبة</i></span></label><label class="num"><span>إنارة مخفية <small data-p="hidden"></small></span><span class="in"><input name="hidden" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="num"><span>ليد بروفايل <small data-p="led"></small></span><span class="in"><input name="led" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="num"><span>تراك لايت <small data-p="track"></small></span><span class="in"><input name="track" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="opt one"><input type="checkbox" name="remote"><span>تحكم عن بعد في الإضاءة<small data-p="remote"></small></span></label></div></fieldset>
       <div id="sum" aria-live="polite"></div>
     </form>
+  </section>
+  <section id="steps" class="pad">
+    <h2>كيف نعمل؟</h2>
+    <ol>
+      <li><b>كلّمنا</b><span>على واتساب أو بالهاتف.</span></li>
+      <li><b>نزور المكان</b><span>نحجز معك موعدًا ونقيّم العمل.</span></li>
+      <li><b>نتفق على السعر</b><span>قبل بداية العمل.</span></li>
+      <li><b>ننفّذ</b><span>بعد موافقتك نبدأ الأشغال.</span></li>
+      <li><b>نسلّم</b><span>تستلم العمل جاهزًا.</span></li>
+    </ol>
   </section>
 </main>
 
@@ -201,7 +272,12 @@ header img,.inside header img{width:190px}
     <a href="tel:+213773798448">محمد <b>0773 79 84 48</b></a>
     <a href="tel:+213541043431">عزيز <b>0541 04 34 31</b></a>
   </div>
+  <p id="count" hidden>عدد زوار الموقع: <b></b></p>
 </footer>
+
+<dialog id="player" aria-label="فيديو"><button type="button">إغلاق</button><div></div></dialog>
+
+<a id="wa" class="up" target="_blank" rel="noopener" href="https://wa.me/213773798448"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-1.7-.9-2.9-1.5-4-3.5-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.8-.5zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.800 9.800 0 1 1 8.300 4.600zM20.500 3.500A11.800 11.800 0 0 0 1.900 17.700L.2 24l6.400-1.700A11.800 11.800 0 0 0 20.500 3.500z"/></svg><span>واتساب</span></a>
 
 <script src="works.js"></script>
 <script src="prices.js"></script>
@@ -209,25 +285,32 @@ header img,.inside header img{width:190px}
 {
 const $=i=>document.getElementById(i);
 const wa=t=>'https://wa.me/213773798448?text='+encodeURIComponent(t);
-document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa('السلام عليكم، أريد الاستفسار عن عمل ديكور.');a.target='_blank';a.rel='noopener'});
+const HELLO='السلام عليكم، أريد الاستفسار عن عمل ديكور.',ask=w=>wa('السلام عليكم، أعجبني هذا العمل: '+w.name+(w.city?' ('+w.city+')':'')+'. أريد عملًا مثله.');
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(HELLO);a.target='_blank';a.rel='noopener'});
 const esc=t=>String(t).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 // Works added from the panel carry their own file names; the first ones are numbered.
 const fileOf=(w,i)=>w.shots[i][2]||String(i+1).padStart(2,'0')+'.jpg';
 const kinds=['الكل',...new Set(WORKS.map(w=>w.kind))];
-const STEP=24;let kind='الكل',max=STEP;
+const FIRST=12,STEP=24;let kind='الكل',max=[FIRST,FIRST];
 const pics=n=>n===1?'صورة واحدة':n===2?'صورتان':n<=10?n+' صور':n+' صورة';
 const info=w=>[w.city,w.year].filter(Boolean).join('، ');
+// Newest first, in two parts: decoration changed a lot from 2023 on. Works without a year come last.
+const SPLIT=2023,last=w=>Math.max(0,...(String(w.year||'').match(/\d{4}/g)||[])),first=w=>parseInt(w.year)||0;
+const byAge=[...WORKS].sort((a,b)=>last(b)-last(a)||first(b)-first(a));
+const PARTS=[['أعمال جديدة','من '+SPLIT+' إلى الآن',w=>last(w)>=SPLIT],['أعمال قديمة','قبل '+SPLIT,w=>last(w)<SPLIT]];
+const card=w=>`<a class="card" href="#${w.id}"><img src="img/${w.id}/${w.cover||'cover.jpg'}" alt="${esc(w.name)}" loading="lazy" width="720" height="540"><h3>${esc(w.name)}</h3><p class="where">${esc(info(w))}</p></a>`;
 function list(){
   $('tabs').innerHTML=kinds.map(k=>`<button type="button" aria-pressed="${k===kind}">${k}</button>`).join('');
-  const L=WORKS.filter(w=>kind==='الكل'||w.kind===kind);
-  $('more').hidden=L.length<=max;$('more').firstChild.textContent='المزيد من الأعمال ('+(L.length-max)+')';
-  $('grid').innerHTML=L.slice(0,max).map(w=>`<a class="card" href="#${w.id}"><img src="img/${w.id}/${w.cover||'cover.jpg'}" alt="${esc(w.name)}" loading="lazy" width="720" height="540"><h3>${esc(w.name)}</h3><p class="where">${esc(info(w))}</p></a>`).join('');
+  $('lists').innerHTML=PARTS.map(([name,when,has],i)=>{
+    const L=byAge.filter(w=>has(w)&&(kind==='الكل'||w.kind===kind)),rest=L.length-max[i];
+    return L.length?`<div class="part">${L.some(last)?`<h3 class="age">${name}<small>${when}</small></h3>`:''}<div class="grid">${L.slice(0,max[i]).map(card).join('')}</div>${rest>0?`<div class="more"><button type="button" class="btn" data-i="${i}">المزيد (${rest})</button></div>`:''}</div>`:''}).join('');
 }
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.textContent;max=STEP;list()}};
-$('more').onclick=e=>{if(e.target.closest('button')){const n=max;max+=STEP;list();$('grid').children[n].focus({preventScroll:true})}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.textContent;max=[FIRST,FIRST];list()}};
+$('lists').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i,n=max[i],at=[...$('lists').children].indexOf(b.closest('.part'));max[i]+=STEP;list();$('lists').children[at].querySelectorAll('.card')[n].focus({preventScroll:true})}};
 function show(){
   const w=WORKS.find(w=>'#'+w.id===location.hash);
   document.body.className=w?'inside':'';$('home').hidden=!!w;$('album').hidden=!w;
+  $('wa').href=w?ask(w):wa(HELLO);
   if(!w){const t=location.hash.length>1&&$(location.hash.slice(1));if(t)t.scrollIntoView({behavior:'instant'});return}
   $('aTitle').textContent=w.name;
   $('aInfo').textContent=[info(w),pics(new Set(w.shots.map((s,i)=>fileOf(w,i))).size)].filter(Boolean).join(' · ');
@@ -237,7 +320,7 @@ function show(){
   const rows={};w.shots.forEach((s,i)=>{if(s[3])(rows[s[3]]??=[]).push(`<figure>${img(s,i,s[4])}<figcaption>${esc(s[4])}</figcaption></figure>`)});
   $('shots').innerHTML=w.shots.map((s,i)=>s[3]?'':img(s,i)).join('');
   const R=Object.values(rows);$('ba').innerHTML=R.length?'<h3>قبل وبعد</h3>'+R.map(r=>`<div class="pair">${r.join('')}</div>`).join(''):'';
-  $('aAsk').href=wa('السلام عليكم، أعجبني هذا العمل: '+w.name+(w.city?' ('+w.city+')':'')+'. أريد عملًا مثله.');
+  $('aAsk').href=ask(w);
   scrollTo({top:0,behavior:'instant'});
 }
 // The first pictures take turns, 5 seconds each; the next one shows only once it has loaded.
@@ -263,9 +346,22 @@ function calc(){
   if(!area){$('sum').innerHTML=`<p class="note">${fac?'اكتب طول الواجهة وارتفاعها':'اكتب طول الغرفة وعرضها'} ليظهر الحساب.</p>`;return}
   const priced=use.every(l=>l[3]&&l[3][k]>0),qty=l=>l[2]?NF.format(l[1])+' '+l[2]:'نعم',total=priced?Math.round(use.reduce((t,l)=>t+l[1]*l[3][k],0)):0;
   const msg=[fac?'السلام عليكم، أريد سعر واجهة:':'السلام عليكم، أريد سعر سقف غرفة:',k==='full'?'العمل مع المواد':'العمل فقط',`الأبعاد: ${NF.format(val('len'))} × ${NF.format(val('wid'))} متر`,...use.map(l=>l[0]+': '+qty(l)),yes?'الكهرباء: أنتم':'الكهرباء: عندي كهربائي',...(priced?['السعر التقريبي في الموقع: '+NF.format(total)+' دج']:[])].join('\n');
-  $('sum').innerHTML='<ul>'+use.map(l=>`<li><span>${l[0]}${priced&&l[2]?'، '+qty(l):''}</span><b>${priced?NF.format(Math.round(l[1]*l[3][k]))+' دج':qty(l)}</b></li>`).join('')+'</ul>'+(priced?`<p class="total"><span>السعر الإجمالي ${fac?'للواجهة':'للغرفة'}</span><span>${NF.format(total)} دج</span></p><p class="note">سعر تقريبي. السعر النهائي بعد زيارة المكان.</p>`:'<p class="note">أرسل لنا هذا الحساب ونجيبك بالسعر الإجمالي.</p>')+'<h3>كيف نعمل؟</h3><ol><li>نحجز معك موعدًا.</li><li>نزور المكان ونقيّم العمل.</li><li>بعد موافقتك الأولية نبدأ الأشغال.</li></ol>'+`<a class="btn dark" target="_blank" rel="noopener" href="${wa(msg)}">أرسل الحساب على واتساب</a>`;
+  $('sum').innerHTML='<ul>'+use.map(l=>`<li><span>${l[0]}${priced&&l[2]?'، '+qty(l):''}</span><b>${priced?NF.format(Math.round(l[1]*l[3][k]))+' دج':qty(l)}</b></li>`).join('')+'</ul>'+(priced?`<p class="total"><span>السعر الإجمالي ${fac?'للواجهة':'للغرفة'}</span><span>${NF.format(total)} دج</span></p><p class="note">سعر تقريبي. السعر النهائي بعد زيارة المكان.</p>`:'<p class="note">أرسل لنا هذا الحساب ونجيبك بالسعر الإجمالي.</p>')+`<a class="btn dark" target="_blank" rel="noopener" href="${wa(msg)}">أرسل الحساب على واتساب</a>`;
 }
 F.oninput=calc;F.onsubmit=e=>e.preventDefault();calc();
+// The WhatsApp button steps aside where the page already offers one, and where it would cover the prices. On phones it sits beside the logo, then stays away until the first screen has passed.
+const HEAD=document.querySelector('header'),seen=new Set(),eye=new IntersectionObserver(L=>{L.forEach(e=>seen[e.isIntersecting?'add':'delete'](e.target));const top=seen.has(HEAD);$('wa').classList.toggle('up',top);$('wa').classList.toggle('off',[...seen].some(e=>e!==HEAD&&!(top&&e===box)))});
+[$('contact'),$('aAsk'),$('sum'),HEAD,box].forEach(e=>eye.observe(e));
+// Reels open in a window on the page; TikTok opens its own page. Facebook refuses to show reels with some music elsewhere: test one in this player before adding it.
+const P=$('player');
+document.querySelector('.vids').onclick=e=>{const a=e.target.closest('[data-reel]');if(!a||!P.showModal||e.ctrlKey||e.metaKey)return;e.preventDefault();
+  P.lastChild.innerHTML=`<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(a.href)}&show_text=false&width=420&height=746" title="${esc(a.textContent)}" allow="autoplay;encrypted-media;picture-in-picture;web-share" allowfullscreen scrolling="no"></iframe>`;P.showModal()};
+P.onclick=e=>{if(e.target===P||e.target.closest('button'))P.close()};P.onclose=()=>{P.lastChild.innerHTML=''};
+// Visitor count: each device is counted once, and only on the published site. If the service does not answer, nothing is shown.
+if(location.hostname.endsWith('.github.io')){
+  let old=false;try{old=!!localStorage.seen}catch{}
+  fetch('https://abacus.jasoncameron.dev/'+(old?'get':'hit')+'/v209276c54445/visits',{referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():0).then(d=>{if(!(d.value>0))return;try{localStorage.seen=1}catch{}$('count').lastChild.textContent=NF.format(d.value);$('count').hidden=false}).catch(()=>{});
+}
 addEventListener('hashchange',show);
 list();show();
 }
