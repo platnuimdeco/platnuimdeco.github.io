@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Platnuim Deco">
 <meta property="og:title" content="Platnuim Deco | الديكور الداخلي وواجهات المحلات">
-<meta property="og:description" content="أسقف وإضاءة، جدران تلفاز، منازل ومحلات. شاهد أعمالنا واحسب السعر.">
+<meta property="og:description" content="أسقف وإضاءة، جدران تلفاز، منازل ومحلات. شاهد أعمالنا واعرف السعر.">
 <meta property="og:url" content="https://platnuimdeco.github.io/">
 <meta property="og:image" content="https://platnuimdeco.github.io/img/share.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -34,7 +34,11 @@ h1,h2,h3,p{margin:0}
 .pad{padding-inline:max(5vw,16px)}
 header{position:absolute;top:0;left:0;right:0;z-index:5;color:#fff;display:grid;justify-items:center;padding-block:22px}
 header img{width:clamp(210px,30vw,320px);height:auto}
-.inside header{position:static;background:var(--ink)}
+#lang{position:absolute;top:22px;left:max(5vw,16px);display:flex;gap:7px;direction:ltr}
+#lang button{position:relative;width:34px;height:34px;padding:0;border-radius:50%;border:1.5px solid rgb(255 255 255/.8);background:rgb(0 0 0/.3);color:#fff;font-size:11.5px;line-height:1;font-weight:600}
+#lang button::after{content:"";position:absolute;inset:-7px -4px}
+#lang button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}
+.inside header{position:relative;background:var(--ink)}
 .inside header img{width:210px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:4px;font-weight:600;border:1.5px solid transparent}
 .main{background:#fff;color:var(--ink)}
@@ -51,10 +55,13 @@ header img{width:clamp(210px,30vw,320px);height:auto}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 #about{max-width:54ch;margin:14px auto 26px;font-size:14px;line-height:1.7;color:rgb(255 255 255/.92);text-shadow:0 1px 12px rgb(0 0 0/.6)}
 #about h2{font-size:14px;font-weight:600}
-#about .fr{margin-top:12px}
-.hero .sub{margin:8px auto 0;font-size:clamp(16px,2.2vw,22px);line-height:1.45;text-wrap:balance;text-shadow:0 1px 14px rgb(0 0 0/.55)}
-#calc{background:var(--tint);padding-block:clamp(36px,5vw,72px)}
-#calc h2,#cf{max-width:680px;margin-inline:auto}
+#calc{margin-bottom:28px;border-radius:4px;background:var(--tint)}
+#calc summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 14px;min-height:64px;padding:10px 18px;border-radius:4px;background:var(--ink);color:#fff;cursor:pointer;list-style:none}
+#calc summary::-webkit-details-marker{display:none}
+#calc summary b{font-size:20px;line-height:1.4}#calc summary span{grid-row:2;font-size:14px;color:rgb(255 255 255/.85)}
+#calc summary::after{content:"";grid-area:1/2/3;width:11px;height:11px;margin:0 6px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg)}
+#calc[open] summary::after{transform:translateY(3px) rotate(225deg)}
+#cf{max-width:680px;margin-inline:auto;padding:2px 16px 24px}
 fieldset{border:0;margin:26px 0 0;padding:0}
 legend{padding:0;margin-bottom:10px;font-weight:600;font-size:18px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -143,12 +150,11 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.3}
 .social{display:flex;gap:12px;justify-content:center;margin-top:14px}
 .social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgb(255 255 255/.8);background:rgb(0 0 0/.3);color:#fff}
 .social svg{width:21px;height:21px}
-#count{margin-top:30px;font-size:14px;color:rgb(255 255 255/.8)}
-#count b{font-size:16px;color:#fff}
 [hidden]{display:none!important}
 @media(max-width:600px){
 .shots{columns:1}
-header{position:static;background:var(--ink);padding-block:14px 6px}
+header{position:relative;background:var(--ink);padding-block:14px 6px;margin-bottom:-1px}
+#lang{top:14px;left:auto;right:12px;gap:6px}#lang button{width:32px;height:32px;font-size:11px}
 header img,.inside header img{width:190px}
 .hero{min-height:0;padding-block:76vw 34px}
 .hero>img{height:102vw}
@@ -168,18 +174,18 @@ header img,.inside header img{width:190px}
 #steps li::before{grid-row:1/3}
 #wa{width:56px;height:56px;padding:0;justify-content:center;border-radius:50%}#wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#wa.up{bottom:auto;top:16px}
 }
+@media(max-width:350px){#lang{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img{transition:none}}
 </style>
 </head>
 <body>
-<header class="pad"><a href="#" aria-label="Platnuim Deco"><img src="img/logo.png" alt="Platnuim Deco"></a></header>
+<header class="pad"><a href="#" aria-label="Platnuim Deco"><img src="img/logo.png" alt="Platnuim Deco"></a><nav id="lang" aria-label="لغة الموقع"><button type="button" lang="ar" title="العربية">AR</button><button type="button" lang="fr" title="Français">FR</button><button type="button" lang="en" title="English">EN</button></nav></header>
 
 <main id="home">
   <section class="hero pad">
     <span id="idea" hidden></span>
     <div>
       <h1>الديكور الداخلي وواجهات المحلات</h1>
-      <p class="fr sub" lang="fr" dir="ltr">Décoration et revêtement intérieur, extérieur et façades</p>
       <div class="social">
         <a href="https://www.facebook.com/Platnuimdeco" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 22v-8.200h2.800l.4-3.300h-3.200V8.400c0-1 .3-1.600 1.600-1.600h1.700V3.900c-.3 0-1.300-.1-2.500-.1-2.500 0-4.200 1.500-4.200 4.300v2.400H7.400v3.300h2.800V22z"/></svg></a>
         <a href="https://www.tiktok.com/@platnuimdecoplus" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.300 2.500c.3 2.300 1.700 3.900 4 4.100v3.200c-1.500 0-2.800-.4-4-1.200v6.600c0 4-2.900 6.300-6 6.300-3.400 0-6.100-2.700-6.100-6 0-3.700 3.100-6.500 7-6v3.300c-1.900-.5-3.600.8-3.600 2.600 0 1.500 1.200 2.700 2.700 2.700 1.600 0 2.700-1.200 2.700-2.900V2.500z"/></svg></a>
@@ -188,39 +194,47 @@ header img,.inside header img{width:190px}
       <div id="about">
         <h2>من نحن</h2>
         <p>شركة تأسست عام 2014، بخبرة أكثر من 12 عامًا في الأسقف والواجهات والكهرباء. نعمل في الجزائر العاصمة وما جاورها، وننتقل إلى جميع الولايات.</p>
-        <div class="fr" lang="fr" dir="ltr">
-          <h2>Qui sommes-nous</h2>
-          <p>Entreprise fondée en 2014, avec plus de 12 ans d’expérience dans les plafonds, les façades et l’électricité. Nous travaillons à Alger et ses environs, et nous nous déplaçons dans toutes les wilayas.</p>
-        </div>
       </div>
-      <div class="row"><a class="btn main" href="#works">شاهد أعمالنا</a><a class="btn line" href="#calc">احسب السعر</a><a class="btn line" href="#steps">كيف نعمل؟</a></div>
+      <div class="row"><a class="btn main" href="#works">شاهد أعمالنا</a><a class="btn line" href="#calc">اعرف السعر</a><a class="btn line" href="#steps">كيف نعمل؟</a></div>
     </div>
   </section>
   <div class="shop pad">
   <section id="services">
     <h2>خدماتنا</h2>
     <div class="strip" tabindex="0" role="region" aria-label="خدماتنا">
-      <a href="#a01"><img src="img/s1.jpg" alt="" width="320" height="240"><span>الأسقف</span></a>
-      <a href="#a19"><img src="img/s2.jpg" alt="" width="320" height="240"><span>الواجهات</span></a>
-      <a href="#a11"><img src="img/s3.jpg" alt="" width="320" height="240"><span>الكهرباء والإضاءة</span></a>
-      <a href="#a19"><img src="img/s4.jpg" alt="" width="320" height="240"><span>تهيئة المحلات</span></a>
-      <a href="#works"><img src="img/s5.jpg" alt="" width="320" height="240"><span>تغليف الحائط والفواصل</span></a>
-      <a href="#a02"><img src="img/s6.jpg" alt="" width="320" height="240"><span>جدران التلفاز</span></a>
-      <a href="#a01"><img src="img/s7.jpg" alt="" width="320" height="240"><span>بديل الخشب والرخام</span></a>
-      <a href="#a01"><img src="img/s8.jpg" alt="" width="320" height="240"><span>ورق الجدران</span></a>
-      <a href="#a18"><img src="img/s9.jpg" alt="" width="320" height="240"><span>أرضيات Gerflex</span></a>
+      <a href="#d01"><img src="img/s1.jpg" alt="سقف جبس بورد بخطوط ليد" width="320" height="240"><span>الأسقف</span></a>
+      <a href="#a07"><img src="img/s2.jpg" alt="واجهة محل خضراء مع إضاءة ليد" width="320" height="240"><span>الواجهات</span></a>
+      <a href="#a11"><img src="img/s3.jpg" alt="خطوط ليد مضيئة في السقف" width="320" height="240"><span>الكهرباء والإضاءة</span></a>
+      <a href="#a19"><img src="img/s4.jpg" alt="ديكور محل من الداخل بجدار مضيء وقوس" width="320" height="240"><span>تهيئة المحلات</span></a>
+      <a href="#b18"><img src="img/s5.jpg" alt="تلبيس جدار صالون بالخشب والرخام" width="320" height="240"><span>تغليف الحائط والفواصل</span></a>
+      <a href="#a02"><img src="img/s6.jpg" alt="جدار تلفاز بإضاءة خلفية" width="320" height="240"><span>جدران التلفاز</span></a>
+      <a href="#b16"><img src="img/s7.jpg" alt="جدار ببديل الخشب وبديل الرخام" width="320" height="240"><span>بديل الخشب والرخام</span></a>
+      <a href="#a01"><img src="img/s8.jpg" alt="ورق جدران بإطارات مزخرفة" width="320" height="240"><span>ورق الجدران</span></a>
+      <a href="#c05"><img src="img/s9.jpg" alt="أرضية بشكل الخشب" width="320" height="240"><span>أرضيات Gerflex</span></a>
     </div>
   </section>
+  <details id="calc">
+    <summary><b>اعرف السعر</b><span>احسب سعر السقف أو الواجهة بنفسك</span></summary>
+    <form id="cf">
+      <fieldset><legend>ماذا تريد؟</legend><div class="opts"><label class="opt"><input type="radio" name="mode" value="full" checked><span>العمل مع المواد</span></label><label class="opt"><input type="radio" name="mode" value="work"><span>العمل فقط<small>توفّر المواد بنفسك</small></span></label></div></fieldset>
+      <fieldset><legend>نوع ألواح الجبس</legend><div class="opts"><label class="opt"><input type="radio" name="plate" value="standard" checked><span>ستاندار<small>للغرف والصالون</small><small data-p="plate.standard"></small></span></label><label class="opt"><input type="radio" name="plate" value="hydro"><span>هيدروفيج<small>للحمام والمطبخ</small><small data-p="plate.hydro"></small></span></label><label class="opt"><input type="radio" name="plate" value="guardex"><span>غاردكس سقف<small>أسقف الخارج</small><small data-p="plate.guardex"></small></span></label><label class="opt"><input type="radio" name="plate" value="facade"><span>غاردكس واجهة<small>واجهات المحلات والمنازل</small><small data-p="plate.facade"></small></span></label></div></fieldset>
+      <fieldset><legend id="dimT">أبعاد الغرفة</legend><div class="nums"><label class="num"><span>الطول</span><span class="in"><input name="len" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="num"><span id="widT">العرض</span><span class="in"><input name="wid" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label></div></fieldset>
+      <fieldset><legend>الديكور بالمتر الخطي</legend><div class="nums"><label class="num" id="rid"><span>حاجب الستائر <small data-p="rideau"></small></span><span class="in"><input name="rideau" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="num"><span>صندوق الإنارة المخفية <small data-p="box"></small></span><span class="in"><input name="box" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label></div></fieldset>
+      <fieldset><legend>من يقوم بالكهرباء؟</legend><div class="opts"><label class="opt"><input type="radio" name="elec" value="no" checked><span>لديّ كهربائي</span></label><label class="opt"><input type="radio" name="elec" value="yes"><span>أنتم</span></label></div>
+        <div class="nums" id="elec" hidden><label class="num"><span>سبوت <small data-p="spot"></small></span><span class="in"><input name="spot" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>قطعة</i></span></label><label class="num"><span>إنارة مخفية <small data-p="hidden"></small></span><span class="in"><input name="hidden" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="num"><span>ليد بروفايل <small data-p="led"></small></span><span class="in"><input name="led" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="num"><span>تراك لايت <small data-p="track"></small></span><span class="in"><input name="track" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="opt one"><input type="checkbox" name="remote"><span>تحكم عن بعد في الإضاءة<small data-p="remote"></small></span></label></div></fieldset>
+      <div id="sum" aria-live="polite"></div>
+    </form>
+  </details>
   <section id="videos">
     <h2>فيديوهاتنا</h2>
     <div class="strip vids" tabindex="0" role="region" aria-label="فيديوهاتنا">
-      <a href="https://www.tiktok.com/@platnuimdecoplus/video/7694801487909719303" target="_blank" rel="noopener"><img src="img/v1.jpg" alt="" width="270" height="360"><i></i><span>واجهة محل</span></a>
-      <a href="https://www.tiktok.com/@platnuimdecoplus/video/7720271397247028488" target="_blank" rel="noopener"><img src="img/v2.jpg" alt="" width="270" height="360"><i></i><span>محل PORTOFINO</span></a>
-      <a href="https://www.facebook.com/reel/1312090270883191/" target="_blank" rel="noopener" data-reel="1312090270883191"><img src="img/v3.jpg" alt="" width="270" height="360"><i></i><span>تركيب الإضاءة</span></a>
-      <a href="https://www.tiktok.com/@platnuimdecoplus/video/7465086359854664965" target="_blank" rel="noopener"><img src="img/v4.jpg" alt="" width="270" height="360"><i></i><span>جدار خشب ورخام</span></a>
-      <a href="https://www.facebook.com/reel/3513059292175403/" target="_blank" rel="noopener" data-reel="3513059292175403"><img src="img/v5.jpg" alt="" width="270" height="360"><i></i><span>تغليف بالخشب</span></a>
-      <a href="https://www.tiktok.com/@platnuimdecoplus/video/7707033088441781522" target="_blank" rel="noopener"><img src="img/v6.jpg" alt="" width="270" height="360"><i></i><span>إضاءة في السقف</span></a>
-      <a href="https://www.facebook.com/reel/1800664091243500/" target="_blank" rel="noopener" data-reel="1800664091243500"><img src="img/v7.jpg" alt="" width="270" height="360"><i></i><span>فريق العمل</span></a>
+      <a href="https://www.tiktok.com/@platnuimdecoplus/video/7694801487909719303" target="_blank" rel="noopener"><img src="img/v1.jpg" alt="فيديو واجهة محل" width="270" height="360"><i></i><span>واجهة محل</span></a>
+      <a href="https://www.tiktok.com/@platnuimdecoplus/video/7720271397247028488" target="_blank" rel="noopener"><img src="img/v2.jpg" alt="فيديو محل PORTOFINO" width="270" height="360"><i></i><span>محل PORTOFINO</span></a>
+      <a href="https://www.facebook.com/reel/1312090270883191/" target="_blank" rel="noopener" data-reel="1312090270883191"><img src="img/v3.jpg" alt="فيديو تركيب إضاءة ليد" width="270" height="360"><i></i><span>تركيب الإضاءة</span></a>
+      <a href="https://www.tiktok.com/@platnuimdecoplus/video/7465086359854664965" target="_blank" rel="noopener"><img src="img/v4.jpg" alt="فيديو جدار بالخشب والرخام" width="270" height="360"><i></i><span>جدار خشب ورخام</span></a>
+      <a href="https://www.facebook.com/reel/3513059292175403/" target="_blank" rel="noopener" data-reel="3513059292175403"><img src="img/v5.jpg" alt="فيديو تغليف جدار بالخشب" width="270" height="360"><i></i><span>تغليف بالخشب</span></a>
+      <a href="https://www.tiktok.com/@platnuimdecoplus/video/7707033088441781522" target="_blank" rel="noopener"><img src="img/v6.jpg" alt="فيديو إضاءة ليد في السقف" width="270" height="360"><i></i><span>إضاءة في السقف</span></a>
+      <a href="https://www.facebook.com/reel/1800664091243500/" target="_blank" rel="noopener" data-reel="1800664091243500"><img src="img/v7.jpg" alt="فيديو فريق العمل" width="270" height="360"><i></i><span>فريق العمل</span></a>
       <a class="all" href="https://www.facebook.com/Platnuimdeco/reels/" target="_blank" rel="noopener">كل الريلز<br>على فيسبوك</a>
       <a class="all" href="https://www.tiktok.com/@platnuimdecoplus" target="_blank" rel="noopener">كل الفيديوهات<br>على تيك توك</a>
     </div>
@@ -228,26 +242,150 @@ header img,.inside header img{width:190px}
   <section id="works">
     <h2>أعمالنا</h2>
     <div class="tabs" id="tabs"></div>
-    <div id="lists"></div>
+    <div id="lists"><!--works--><div class="grid"><a class="card" href="#a19"><img src="img/a19/cover.jpg" alt="محل PORTOFINO، خميس مليانة" loading="lazy" width="720" height="540"><h3>محل PORTOFINO</h3><p class="where">خميس مليانة، 2026</p></a>
+<a class="card" href="#a03"><img src="img/a03/cover.jpg" alt="مطعم من الداخل والواجهة، خميس مليانة" loading="lazy" width="720" height="540"><h3>مطعم من الداخل والواجهة</h3><p class="where">خميس مليانة، 2026</p></a>
+<a class="card" href="#a07"><img src="img/a07/cover.jpg" alt="محل بواجهة خضراء، خميس مليانة" loading="lazy" width="720" height="540"><h3>محل بواجهة خضراء</h3><p class="where">خميس مليانة، 2025 - 2026</p></a>
+<a class="card" href="#a20"><img src="img/a20/cover.jpg" alt="منزل بأسقف وتراك لايت، مليانة" loading="lazy" width="720" height="540"><h3>منزل بأسقف وتراك لايت</h3><p class="where">مليانة، 2026</p></a>
+<a class="card" href="#a09"><img src="img/a09/cover.jpg" alt="فيلا كبيرة، أغريب" loading="lazy" width="720" height="540"><h3>فيلا كبيرة</h3><p class="where">أغريب، 2026</p></a>
+<a class="card" href="#a12"><img src="img/a12/cover.jpg" alt="سقف بإضاءة مخفية، بابا حسن" loading="lazy" width="720" height="540"><h3>سقف بإضاءة مخفية</h3><p class="where">بابا حسن، 2026</p></a>
+<a class="card" href="#a14"><img src="img/a14/cover.jpg" alt="مبنى صحي، العطاف" loading="lazy" width="720" height="540"><h3>مبنى صحي</h3><p class="where">العطاف، 2025 - 2026</p></a>
+<a class="card" href="#a15"><img src="img/a15/cover.jpg" alt="سقف مع الليد، مليانة" loading="lazy" width="720" height="540"><h3>سقف مع الليد</h3><p class="where">مليانة، 2026</p></a>
+<a class="card" href="#d05"><img src="img/d05/../w/d05-c.jpg" alt="شقة عدل، خميس مليانة" loading="lazy" width="720" height="540"><h3>شقة عدل</h3><p class="where">خميس مليانة، 2026</p></a>
+<a class="card" href="#d06"><img src="img/d06/../w/d06-c.jpg" alt="مدرج ثانوية، خميس مليانة" loading="lazy" width="720" height="540"><h3>مدرج ثانوية</h3><p class="where">خميس مليانة، 2025 - 2026</p></a>
+<a class="card" href="#d08"><img src="img/d08/../w/d08-c.jpg" alt="مطعم الشهيد، خميس مليانة" loading="lazy" width="720" height="540"><h3>مطعم الشهيد</h3><p class="where">خميس مليانة، 2026</p></a>
+<a class="card" href="#d09"><img src="img/d09/../w/d09-c.jpg" alt="صيدلية من الداخل، خميس مليانة" loading="lazy" width="720" height="540"><h3>صيدلية من الداخل</h3><p class="where">خميس مليانة، 2026</p></a>
+<a class="card" href="#d10"><img src="img/d10/../w/d10-c.jpg" alt="غرفة وممر، مليانة" loading="lazy" width="720" height="540"><h3>غرفة وممر</h3><p class="where">مليانة، 2026</p></a>
+<a class="card" href="#a01"><img src="img/a01/cover.jpg" alt="منزل بديكور كامل، الغروس" loading="lazy" width="720" height="540"><h3>منزل بديكور كامل</h3><p class="where">الغروس، 2024 - 2025</p></a>
+<a class="card" href="#a02"><img src="img/a02/cover.jpg" alt="شقة بديكور وإضاءة، سيدي عبد الله" loading="lazy" width="720" height="540"><h3>شقة بديكور وإضاءة</h3><p class="where">سيدي عبد الله، 2025</p></a>
+<a class="card" href="#a04"><img src="img/a04/cover.jpg" alt="مكتب بجدار نباتي، عين الدفلى" loading="lazy" width="720" height="540"><h3>مكتب بجدار نباتي</h3><p class="where">عين الدفلى، 2025</p></a>
+<a class="card" href="#b83"><img src="img/b83/../w/b83-c.jpg" alt="واجهة محلات MAGIC COSMECO، خميس مليانة" loading="lazy" width="720" height="540"><h3>واجهة محلات MAGIC COSMECO</h3><p class="where">خميس مليانة، 2025</p></a>
+<a class="card" href="#a06"><img src="img/a06/cover.jpg" alt="محل بواجهة فيروزية، خميس مليانة" loading="lazy" width="720" height="540"><h3>محل بواجهة فيروزية</h3><p class="where">خميس مليانة، 2025</p></a>
+<a class="card" href="#a10"><img src="img/a10/cover.jpg" alt="منزل بأسقف مضيئة، الغروس" loading="lazy" width="720" height="540"><h3>منزل بأسقف مضيئة</h3><p class="where">الغروس، 2025</p></a>
+<a class="card" href="#b10"><img src="img/b10/../w/b10-c.jpg" alt="شقة بخشب وليد، زيامة المنصورية" loading="lazy" width="720" height="540"><h3>شقة بخشب وليد</h3><p class="where">زيامة المنصورية، 2025</p></a>
+<a class="card" href="#a13"><img src="img/a13/cover.jpg" alt="أسقف وإضاءة، خميس مليانة" loading="lazy" width="720" height="540"><h3>أسقف وإضاءة</h3><p class="where">خميس مليانة، 2025</p></a>
+<a class="card" href="#b11"><img src="img/b11/../w/b11-c.jpg" alt="شقة بخطوط ليد، البليدة" loading="lazy" width="720" height="540"><h3>شقة بخطوط ليد</h3><p class="where">البليدة، 2025</p></a>
+<a class="card" href="#a16"><img src="img/a16/cover.jpg" alt="سقف بخطوط ليد، العوانة" loading="lazy" width="720" height="540"><h3>سقف بخطوط ليد</h3><p class="where">العوانة، 2025</p></a>
+<a class="card" href="#a17"><img src="img/a17/cover.jpg" alt="قاعة بسقف كبير، عين الدفلى" loading="lazy" width="720" height="540"><h3>قاعة بسقف كبير</h3><p class="where">عين الدفلى، 2024 - 2025</p></a>
+<a class="card" href="#b75"><img src="img/b75/../w/b75-c.jpg" alt="منزل بسقف مضيء، بسكرة" loading="lazy" width="720" height="540"><h3>منزل بسقف مضيء</h3><p class="where">بسكرة، 2025</p></a>
+<a class="card" href="#b64"><img src="img/b64/../w/b64-c.jpg" alt="منزل بخطوط ليد، سيدي عبد الله" loading="lazy" width="720" height="540"><h3>منزل بخطوط ليد</h3><p class="where">سيدي عبد الله، 2025</p></a>
+<a class="card" href="#d01"><img src="img/d01/../w/d01-c.jpg" alt="شقة بخطوط ليد، عين الدفلى" loading="lazy" width="720" height="540"><h3>شقة بخطوط ليد</h3><p class="where">عين الدفلى، 2025</p></a>
+<a class="card" href="#d02"><img src="img/d02/../w/d02-c.jpg" alt="أسقف بأشكال ليد مختلفة، عين الدفلى" loading="lazy" width="720" height="540"><h3>أسقف بأشكال ليد مختلفة</h3><p class="where">عين الدفلى، 2025</p></a>
+<a class="card" href="#d03"><img src="img/d03/../w/d03-c.jpg" alt="أسقف بخطوط ليد، عين الدفلى" loading="lazy" width="720" height="540"><h3>أسقف بخطوط ليد</h3><p class="where">عين الدفلى، 2025</p></a>
+<a class="card" href="#d04"><img src="img/d04/../w/d04-c.jpg" alt="فيلا بخطوط ليد، عين الدفلى" loading="lazy" width="720" height="540"><h3>فيلا بخطوط ليد</h3><p class="where">عين الدفلى، 2025</p></a>
+<a class="card" href="#d07"><img src="img/d07/../w/d07-c.jpg" alt="مطبخ إقامة جامعية، خميس مليانة" loading="lazy" width="720" height="540"><h3>مطبخ إقامة جامعية</h3><p class="where">خميس مليانة، 2025</p></a>
+<a class="card" href="#d11"><img src="img/d11/../w/d11-c.jpg" alt="منزل بأسقف بلاكو بلاتر، بسكرة" loading="lazy" width="720" height="540"><h3>منزل بأسقف بلاكو بلاتر</h3><p class="where">بسكرة، 2025</p></a>
+<a class="card" href="#d12"><img src="img/d12/../w/d12-c.jpg" alt="سقف بخطوط للإضاءة، جيجل" loading="lazy" width="720" height="540"><h3>سقف بخطوط للإضاءة</h3><p class="where">جيجل، 2025</p></a>
+<a class="card" href="#d14"><img src="img/d14/../w/d14-c.jpg" alt="محل يوسف القفطان، خميس مليانة" loading="lazy" width="720" height="540"><h3>محل يوسف القفطان</h3><p class="where">خميس مليانة، 2025</p></a>
+<a class="card" href="#b18"><img src="img/b18/../w/b18-c.jpg" alt="صالون بحجر وخشب ورخام، وهران" loading="lazy" width="720" height="540"><h3>صالون بحجر وخشب ورخام</h3><p class="where">وهران، 2024</p></a>
+<a class="card" href="#b55"><img src="img/b55/../w/b55-c.jpg" alt="منزل بألوان وأسقف مزخرفة، البليدة" loading="lazy" width="720" height="540"><h3>منزل بألوان وأسقف مزخرفة</h3><p class="where">البليدة، 2024</p></a>
+<a class="card" href="#b16"><img src="img/b16/../w/b16-c.jpg" alt="صالون بجدار خشب ورخام، وهران" loading="lazy" width="720" height="540"><h3>صالون بجدار خشب ورخام</h3><p class="where">وهران، 2024</p></a>
+<a class="card" href="#a05"><img src="img/a05/cover.jpg" alt="واجهة مجوهرات بلال صحراوي 2، خميس مليانة" loading="lazy" width="720" height="540"><h3>واجهة مجوهرات بلال صحراوي 2</h3><p class="where">خميس مليانة، 2024</p></a>
+<a class="card" href="#b60"><img src="img/b60/../w/b60-c.jpg" alt="منزل بجدار رفوف مضيئة، الدرارية" loading="lazy" width="720" height="540"><h3>منزل بجدار رفوف مضيئة</h3><p class="where">الدرارية، 2024</p></a>
+<a class="card" href="#a08"><img src="img/a08/cover.jpg" alt="واجهة محل، خميس مليانة" loading="lazy" width="720" height="540"><h3>واجهة محل</h3><p class="where">خميس مليانة، 2024</p></a>
+<a class="card" href="#a11"><img src="img/a11/cover.jpg" alt="أسقف بخطوط ليد، عين الدفلى" loading="lazy" width="720" height="540"><h3>أسقف بخطوط ليد</h3><p class="where">عين الدفلى، 2024</p></a>
+<a class="card" href="#b31"><img src="img/b31/../w/b31-c.jpg" alt="مبنى مكاتب مجمع عمور، موزاية" loading="lazy" width="720" height="540"><h3>مبنى مكاتب مجمع عمور</h3><p class="where">موزاية، 2024</p></a>
+<a class="card" href="#b34"><img src="img/b34/../w/b34-c.jpg" alt="محل باترون، خميس مليانة" loading="lazy" width="720" height="540"><h3>محل باترون</h3><p class="where">خميس مليانة، 2024</p></a>
+<a class="card" href="#b56"><img src="img/b56/../w/b56-c.jpg" alt="منزل بإضاءة خطية، الدار البيضاء" loading="lazy" width="720" height="540"><h3>منزل بإضاءة خطية</h3><p class="where">الدار البيضاء، 2024</p></a>
+<a class="card" href="#b78"><img src="img/b78/../w/b78-c.jpg" alt="منزل بسقف وخطوط ليد، السويدانية" loading="lazy" width="720" height="540"><h3>منزل بسقف وخطوط ليد</h3><p class="where">السويدانية، 2024</p></a>
+<a class="card" href="#d13"><img src="img/d13/../w/d13-c.jpg" alt="سقف بإضاءة مخفية، خميس مليانة" loading="lazy" width="720" height="540"><h3>سقف بإضاءة مخفية</h3><p class="where">خميس مليانة، 2024</p></a>
+<a class="card" href="#b80"><img src="img/b80/../w/b80-c.jpg" alt="منزل بمكتبة وجدار دائري، الغروس" loading="lazy" width="720" height="540"><h3>منزل بمكتبة وجدار دائري</h3><p class="where">الغروس، 2023</p></a>
+<a class="card" href="#b59"><img src="img/b59/../w/b59-c.jpg" alt="منزل بجدار خشب، خميس مليانة" loading="lazy" width="720" height="540"><h3>منزل بجدار خشب</h3><p class="where">خميس مليانة، 2023</p></a>
+<a class="card" href="#b13"><img src="img/b13/../w/b13-c.jpg" alt="شقة بخطوط ليد، عين طاية" loading="lazy" width="720" height="540"><h3>شقة بخطوط ليد</h3><p class="where">عين طاية، 2023</p></a>
+<a class="card" href="#b65"><img src="img/b65/../w/b65-c.jpg" alt="منزل بخطوط ليد وصورة كرة قدم، بئر خادم" loading="lazy" width="720" height="540"><h3>منزل بخطوط ليد وصورة كرة قدم</h3><p class="where">بئر خادم، 2023</p></a>
+<a class="card" href="#b77"><img src="img/b77/../w/b77-c.jpg" alt="منزل بسقف هلال ونجوم، الجزائر" loading="lazy" width="720" height="540"><h3>منزل بسقف هلال ونجوم</h3><p class="where">الجزائر، 2023</p></a>
+<a class="card" href="#b27"><img src="img/b27/../w/b27-c.jpg" alt="قاعة عرض كبيرة، مفتاح" loading="lazy" width="720" height="540"><h3>قاعة عرض كبيرة</h3><p class="where">مفتاح، 2023</p></a>
+<a class="card" href="#b28"><img src="img/b28/../w/b28-c.jpg" alt="قاعة كبيرة بخطوط ليد، أولاد هداج" loading="lazy" width="720" height="540"><h3>قاعة كبيرة بخطوط ليد</h3><p class="where">أولاد هداج، 2023</p></a>
+<a class="card" href="#b24"><img src="img/b24/../w/b24-c.jpg" alt="قاعة بخطوط ليد، القبة" loading="lazy" width="720" height="540"><h3>قاعة بخطوط ليد</h3><p class="where">القبة، 2023</p></a>
+<a class="card" href="#b42"><img src="img/b42/../w/b42-c.jpg" alt="مدخل ودرج، مفتاح" loading="lazy" width="720" height="540"><h3>مدخل ودرج</h3><p class="where">مفتاح، 2023</p></a>
+<a class="card" href="#b69"><img src="img/b69/../w/b69-c.jpg" alt="منزل بزخارف CNC، أولاد هداج" loading="lazy" width="720" height="540"><h3>منزل بزخارف CNC</h3><p class="where">أولاد هداج، 2023</p></a>
+<a class="card" href="#b63"><img src="img/b63/../w/b63-c.jpg" alt="منزل بخطوط ليد، بن عكنون" loading="lazy" width="720" height="540"><h3>منزل بخطوط ليد</h3><p class="where">بن عكنون، 2023</p></a>
+<a class="card" href="#b62"><img src="img/b62/../w/b62-c.jpg" alt="منزل بخطوط ليد، العبادية" loading="lazy" width="720" height="540"><h3>منزل بخطوط ليد</h3><p class="where">العبادية، 2023</p></a>
+<a class="card" href="#b23"><img src="img/b23/../w/b23-c.jpg" alt="قاعة بخطوط ليد، الرويبة" loading="lazy" width="720" height="540"><h3>قاعة بخطوط ليد</h3><p class="where">الرويبة، 2023</p></a>
+<a class="card" href="#b37"><img src="img/b37/../w/b37-c.jpg" alt="محل بجدران زرقاء، بومرداس" loading="lazy" width="720" height="540"><h3>محل بجدران زرقاء</h3><p class="where">بومرداس، 2023</p></a>
+<a class="card" href="#b29"><img src="img/b29/../w/b29-c.jpg" alt="مبنى بسقف مستعار، عين الدفلى" loading="lazy" width="720" height="540"><h3>مبنى بسقف مستعار</h3><p class="where">عين الدفلى، 2023</p></a>
+<a class="card" href="#b30"><img src="img/b30/../w/b30-c.jpg" alt="مبنى بواجهة زجاجية، الكاليتوس" loading="lazy" width="720" height="540"><h3>مبنى بواجهة زجاجية</h3><p class="where">الكاليتوس، 2023</p></a>
+<a class="card" href="#b40"><img src="img/b40/../w/b40-c.jpg" alt="محل كبير بزخارف، طولقة" loading="lazy" width="720" height="540"><h3>محل كبير بزخارف</h3><p class="where">طولقة، 2023</p></a>
+<a class="card" href="#b50"><img src="img/b50/../w/b50-c.jpg" alt="منزل، سيدي لخضر" loading="lazy" width="720" height="540"><h3>منزل</h3><p class="where">سيدي لخضر، 2023</p></a>
+<a class="card" href="#b79"><img src="img/b79/../w/b79-c.jpg" alt="منزل بمكتبة مضيئة، بسكرة" loading="lazy" width="720" height="540"><h3>منزل بمكتبة مضيئة</h3><p class="where">بسكرة، 2023</p></a>
+<a class="card" href="#b25"><img src="img/b25/../w/b25-c.jpg" alt="قاعة حفلات، البويرة" loading="lazy" width="720" height="540"><h3>قاعة حفلات</h3><p class="where">البويرة، 2022</p></a>
+<a class="card" href="#b15"><img src="img/b15/../w/b15-c.jpg" alt="شقة كاملة، برج الكيفان" loading="lazy" width="720" height="540"><h3>شقة كاملة</h3><p class="where">برج الكيفان، 2022</p></a>
+<a class="card" href="#b44"><img src="img/b44/../w/b44-c.jpg" alt="مقهى بجدران كلاسيكية، بن عكنون" loading="lazy" width="720" height="540"><h3>مقهى بجدران كلاسيكية</h3><p class="where">بن عكنون، 2022</p></a>
+<a class="card" href="#b68"><img src="img/b68/../w/b68-c.jpg" alt="منزل بديكور كامل، دلس" loading="lazy" width="720" height="540"><h3>منزل بديكور كامل</h3><p class="where">دلس، 2022</p></a>
+<a class="card" href="#c03"><img src="img/c03/../w/c03-c.jpg" alt="منزل بخطوط ليد، سيدي لخضر" loading="lazy" width="720" height="540"><h3>منزل بخطوط ليد</h3><p class="where">سيدي لخضر، 2022</p></a>
+<a class="card" href="#c04"><img src="img/c04/../w/c04-c.jpg" alt="منزل بخطوط ليد، خميس مليانة" loading="lazy" width="720" height="540"><h3>منزل بخطوط ليد</h3><p class="where">خميس مليانة، 2022</p></a>
+<a class="card" href="#b14"><img src="img/b14/../w/b14-c.jpg" alt="شقة بزخارف خشبية، بوفاريك" loading="lazy" width="720" height="540"><h3>شقة بزخارف خشبية</h3><p class="where">بوفاريك، 2022</p></a>
+<a class="card" href="#b12"><img src="img/b12/../w/b12-c.jpg" alt="شقة بخطوط ليد، سطاوالي" loading="lazy" width="720" height="540"><h3>شقة بخطوط ليد</h3><p class="where">سطاوالي، 2022</p></a>
+<a class="card" href="#b61"><img src="img/b61/../w/b61-c.jpg" alt="منزل بخطوط ليد، أولاد هداج" loading="lazy" width="720" height="540"><h3>منزل بخطوط ليد</h3><p class="where">أولاد هداج، 2022</p></a>
+<a class="card" href="#b58"><img src="img/b58/../w/b58-c.jpg" alt="منزل بجدار حجري، خميس مليانة" loading="lazy" width="720" height="540"><h3>منزل بجدار حجري</h3><p class="where">خميس مليانة، 2022</p></a>
+<a class="card" href="#b07"><img src="img/b07/../w/b07-c.jpg" alt="شقة، سطاوالي" loading="lazy" width="720" height="540"><h3>شقة</h3><p class="where">سطاوالي، 2022</p></a>
+<a class="card" href="#b39"><img src="img/b39/../w/b39-c.jpg" alt="محل كبير (سوبيرات)، خميس مليانة" loading="lazy" width="720" height="540"><h3>محل كبير (سوبيرات)</h3><p class="where">خميس مليانة، 2022</p></a>
+<a class="card" href="#b04"><img src="img/b04/../w/b04-c.jpg" alt="جدران فاصلة، عين البنيان" loading="lazy" width="720" height="540"><h3>جدران فاصلة</h3><p class="where">عين البنيان، 2022</p></a>
+<a class="card" href="#b49"><img src="img/b49/../w/b49-c.jpg" alt="منزل، بئر توتة" loading="lazy" width="720" height="540"><h3>منزل</h3><p class="where">بئر توتة، 2022</p></a>
+<a class="card" href="#b82"><img src="img/b82/../w/b82-c.jpg" alt="منزل بسقف دائري وخطوط مضيئة، خميس مليانة" loading="lazy" width="720" height="540"><h3>منزل بسقف دائري وخطوط مضيئة</h3><p class="where">خميس مليانة، 2022</p></a>
+<a class="card" href="#b51"><img src="img/b51/../w/b51-c.jpg" alt="منزل بأسقف بيضوية، عين الدفلى" loading="lazy" width="720" height="540"><h3>منزل بأسقف بيضوية</h3><p class="where">عين الدفلى، 2021</p></a>
+<a class="card" href="#b06"><img src="img/b06/../w/b06-c.jpg" alt="شقة، أرزيو" loading="lazy" width="720" height="540"><h3>شقة</h3><p class="where">أرزيو، 2021</p></a>
+<a class="card" href="#b20"><img src="img/b20/../w/b20-c.jpg" alt="فيلا بديكور جبس، الدرارية" loading="lazy" width="720" height="540"><h3>فيلا بديكور جبس</h3><p class="where">الدرارية، 2021</p></a>
+<a class="card" href="#b76"><img src="img/b76/../w/b76-c.jpg" alt="منزل بسقف نجوم ودوائر، الجزائر" loading="lazy" width="720" height="540"><h3>منزل بسقف نجوم ودوائر</h3><p class="where">الجزائر، 2021</p></a>
+<a class="card" href="#c01"><img src="img/c01/../w/c01-c.jpg" alt="مطعم بسقف مضيء، خميس مليانة" loading="lazy" width="720" height="540"><h3>مطعم بسقف مضيء</h3><p class="where">خميس مليانة، 2020</p></a>
+<a class="card" href="#c02"><img src="img/c02/../w/c02-c.jpg" alt="محل بسقف أسود ومصابيح، خميس مليانة" loading="lazy" width="720" height="540"><h3>محل بسقف أسود ومصابيح</h3><p class="where">خميس مليانة، 2020</p></a>
+<a class="card" href="#b46"><img src="img/b46/../w/b46-c.jpg" alt="مكتب بنباتات، خميس مليانة" loading="lazy" width="720" height="540"><h3>مكتب بنباتات</h3><p class="where">خميس مليانة، 2020</p></a>
+<a class="card" href="#c05"><img src="img/c05/../w/c05-c.jpg" alt="أرضية بشكل الخشب، خميس مليانة" loading="lazy" width="720" height="540"><h3>أرضية بشكل الخشب</h3><p class="where">خميس مليانة، 2020</p></a>
+<a class="card" href="#b72"><img src="img/b72/../w/b72-c.jpg" alt="منزل بسقف دائري مضيء، خميس مليانة" loading="lazy" width="720" height="540"><h3>منزل بسقف دائري مضيء</h3><p class="where">خميس مليانة، 2020</p></a>
+<a class="card" href="#b74"><img src="img/b74/../w/b74-c.jpg" alt="منزل بسقف ليد، عين الدفلى" loading="lazy" width="720" height="540"><h3>منزل بسقف ليد</h3><p class="where">عين الدفلى، 2020</p></a>
+<a class="card" href="#b02"><img src="img/b02/../w/b02-c.jpg" alt="جامعة بسقف مربعات، الأغواط" loading="lazy" width="720" height="540"><h3>جامعة بسقف مربعات</h3><p class="where">الأغواط، 2020</p></a>
+<a class="card" href="#b03"><img src="img/b03/../w/b03-c.jpg" alt="جدار بخطوط مائلة، الدويرة" loading="lazy" width="720" height="540"><h3>جدار بخطوط مائلة</h3><p class="where">الدويرة، 2020</p></a>
+<a class="card" href="#b21"><img src="img/b21/../w/b21-c.jpg" alt="فيلا بديكور جبس، شرشال" loading="lazy" width="720" height="540"><h3>فيلا بديكور جبس</h3><p class="where">شرشال، 2020</p></a>
+<a class="card" href="#c08"><img src="img/c08/../w/c08-c.jpg" alt="منزل بأسقف هندسية، العطاف" loading="lazy" width="720" height="540"><h3>منزل بأسقف هندسية</h3><p class="where">العطاف، 2020</p></a>
+<a class="card" href="#c10"><img src="img/c10/../w/c10-c.jpg" alt="منزل بأسقف هندسية، الجزائر" loading="lazy" width="720" height="540"><h3>منزل بأسقف هندسية</h3><p class="where">الجزائر، 2020</p></a>
+<a class="card" href="#c13"><img src="img/c13/../w/c13-c.jpg" alt="سقف بنجوم، الدويرة" loading="lazy" width="720" height="540"><h3>سقف بنجوم</h3><p class="where">الدويرة، 2020</p></a>
+<a class="card" href="#b53"><img src="img/b53/../w/b53-c.jpg" alt="منزل بأشكال هندسية، البليدة" loading="lazy" width="720" height="540"><h3>منزل بأشكال هندسية</h3><p class="where">البليدة، 2020</p></a>
+<a class="card" href="#c14"><img src="img/c14/../w/c14-c.jpg" alt="جدار بفتحة دائرية، الكاليتوس" loading="lazy" width="720" height="540"><h3>جدار بفتحة دائرية</h3><p class="where">الكاليتوس، 2020</p></a>
+<a class="card" href="#b67"><img src="img/b67/../w/b67-c.jpg" alt="منزل بديكور جبس، خميس مليانة" loading="lazy" width="720" height="540"><h3>منزل بديكور جبس</h3><p class="where">خميس مليانة، 2020</p></a>
+<a class="card" href="#b81"><img src="img/b81/../w/b81-c.jpg" alt="منزل بمكتبة وسقف مزخرف، زرالدة" loading="lazy" width="720" height="540"><h3>منزل بمكتبة وسقف مزخرف</h3><p class="where">زرالدة، 2020</p></a>
+<a class="card" href="#b70"><img src="img/b70/../w/b70-c.jpg" alt="منزل بزخارف CNC، مليانة" loading="lazy" width="720" height="540"><h3>منزل بزخارف CNC</h3><p class="where">مليانة، 2019</p></a>
+<a class="card" href="#b22"><img src="img/b22/../w/b22-c.jpg" alt="فيلا كبيرة، عين الدفلى" loading="lazy" width="720" height="540"><h3>فيلا كبيرة</h3><p class="where">عين الدفلى، 2019</p></a>
+<a class="card" href="#b09"><img src="img/b09/../w/b09-c.jpg" alt="شقة بجدار مربعات مضيئة، القليعة" loading="lazy" width="720" height="540"><h3>شقة بجدار مربعات مضيئة</h3><p class="where">القليعة، 2019</p></a>
+<a class="card" href="#b35"><img src="img/b35/../w/b35-c.jpg" alt="محل بجدار حجري، خميس مليانة" loading="lazy" width="720" height="540"><h3>محل بجدار حجري</h3><p class="where">خميس مليانة، 2019</p></a>
+<a class="card" href="#b43"><img src="img/b43/../w/b43-c.jpg" alt="مطعم برغر، خميس مليانة" loading="lazy" width="720" height="540"><h3>مطعم برغر</h3><p class="where">خميس مليانة، 2019</p></a>
+<a class="card" href="#b45"><img src="img/b45/../w/b45-c.jpg" alt="مقهى بسقف حلقات ملونة، جندل" loading="lazy" width="720" height="540"><h3>مقهى بسقف حلقات ملونة</h3><p class="where">جندل، 2019</p></a>
+<a class="card" href="#b71"><img src="img/b71/../w/b71-c.jpg" alt="منزل بسقف دائري، البليدة" loading="lazy" width="720" height="540"><h3>منزل بسقف دائري</h3><p class="where">البليدة، 2019</p></a>
+<a class="card" href="#c06"><img src="img/c06/../w/c06-c.jpg" alt="قاعة كبيرة بزخارف دائرية، عين وسارة" loading="lazy" width="720" height="540"><h3>قاعة كبيرة بزخارف دائرية</h3><p class="where">عين وسارة، 2019</p></a>
+<a class="card" href="#c07"><img src="img/c07/../w/c07-c.jpg" alt="منزل بأسقف مختلفة، عين وسارة" loading="lazy" width="720" height="540"><h3>منزل بأسقف مختلفة</h3><p class="where">عين وسارة، 2019</p></a>
+<a class="card" href="#c09"><img src="img/c09/../w/c09-c.jpg" alt="ممر بأسقف متموجة، عين وسارة" loading="lazy" width="720" height="540"><h3>ممر بأسقف متموجة</h3><p class="where">عين وسارة، 2019</p></a>
+<a class="card" href="#c11"><img src="img/c11/../w/c11-c.jpg" alt="قاعة بسقف منحنٍ وأعمدة، عين وسارة" loading="lazy" width="720" height="540"><h3>قاعة بسقف منحنٍ وأعمدة</h3><p class="where">عين وسارة، 2019</p></a>
+<a class="card" href="#c12"><img src="img/c12/../w/c12-c.jpg" alt="محل بسقف أقواس، عين وسارة" loading="lazy" width="720" height="540"><h3>محل بسقف أقواس</h3><p class="where">عين وسارة، 2019</p></a>
+<a class="card" href="#b54"><img src="img/b54/../w/b54-c.jpg" alt="منزل بأقواس، عين الدفلى" loading="lazy" width="720" height="540"><h3>منزل بأقواس</h3><p class="where">عين الدفلى، 2019</p></a>
+<a class="card" href="#b66"><img src="img/b66/../w/b66-c.jpg" alt="منزل بديكور جبس، الشفة" loading="lazy" width="720" height="540"><h3>منزل بديكور جبس</h3><p class="where">الشفة، 2019</p></a>
+<a class="card" href="#b52"><img src="img/b52/../w/b52-c.jpg" alt="منزل بأسقف مضيئة، خميس مليانة" loading="lazy" width="720" height="540"><h3>منزل بأسقف مضيئة</h3><p class="where">خميس مليانة، 2018</p></a>
+<a class="card" href="#b08"><img src="img/b08/../w/b08-c.jpg" alt="شقة بجدار طوب، الجزائر" loading="lazy" width="720" height="540"><h3>شقة بجدار طوب</h3><p class="where">الجزائر، 2018</p></a>
+<a class="card" href="#b41"><img src="img/b41/../w/b41-c.jpg" alt="محل ملابس، خميس مليانة" loading="lazy" width="720" height="540"><h3>محل ملابس</h3><p class="where">خميس مليانة، 2018</p></a>
+<a class="card" href="#b73"><img src="img/b73/../w/b73-c.jpg" alt="منزل بسقف ليد، الجزائر" loading="lazy" width="720" height="540"><h3>منزل بسقف ليد</h3><p class="where">الجزائر، 2018</p></a>
+<a class="card" href="#b05"><img src="img/b05/../w/b05-c.jpg" alt="سقف بزخرفة CNC، مليانة" loading="lazy" width="720" height="540"><h3>سقف بزخرفة CNC</h3><p class="where">مليانة، 2018</p></a>
+<a class="card" href="#b17"><img src="img/b17/../w/b17-c.jpg" alt="صالون بجدار دائري، عين الدفلى" loading="lazy" width="720" height="540"><h3>صالون بجدار دائري</h3><p class="where">عين الدفلى، 2018</p></a>
+<a class="card" href="#b32"><img src="img/b32/../w/b32-c.jpg" alt="محل، سيدي لخضر" loading="lazy" width="720" height="540"><h3>محل</h3><p class="where">سيدي لخضر، 2018</p></a>
+<a class="card" href="#b48"><img src="img/b48/../w/b48-c.jpg" alt="منزل، الكاليتوس" loading="lazy" width="720" height="540"><h3>منزل</h3><p class="where">الكاليتوس، 2018</p></a>
+<a class="card" href="#b38"><img src="img/b38/../w/b38-c.jpg" alt="محل بسقف أحمر، الشلف" loading="lazy" width="720" height="540"><h3>محل بسقف أحمر</h3><p class="where">الشلف، 2017</p></a>
+<a class="card" href="#b36"><img src="img/b36/../w/b36-c.jpg" alt="محل بجدران حمراء، سيدي بلعباس" loading="lazy" width="720" height="540"><h3>محل بجدران حمراء</h3><p class="where">سيدي بلعباس، 2017</p></a>
+<a class="card" href="#b33"><img src="img/b33/../w/b33-c.jpg" alt="محل بأعمدة زرقاء، خميس مليانة" loading="lazy" width="720" height="540"><h3>محل بأعمدة زرقاء</h3><p class="where">خميس مليانة، 2017</p></a>
+<a class="card" href="#b19"><img src="img/b19/../w/b19-c.jpg" alt="صالون حلاقة، جندل" loading="lazy" width="720" height="540"><h3>صالون حلاقة</h3><p class="where">جندل، 2017</p></a>
+<a class="card" href="#b26"><img src="img/b26/../w/b26-c.jpg" alt="قاعة حفلات بليد ملون، خميس مليانة" loading="lazy" width="720" height="540"><h3>قاعة حفلات بليد ملون</h3><p class="where">خميس مليانة، 2016</p></a>
+<a class="card" href="#b47"><img src="img/b47/../w/b47-c.jpg" alt="مكتبة بالأبيض والأسود، خميس مليانة" loading="lazy" width="720" height="540"><h3>مكتبة بالأبيض والأسود</h3><p class="where">خميس مليانة، 2016</p></a>
+<a class="card" href="#bba"><img src="img/bba/../w/bba-c.jpg" alt="صور قبل وبعد" loading="lazy" width="720" height="540"><h3>صور قبل وبعد</h3><p class="where"></p></a>
+<a class="card" href="#a18"><img src="img/a18/cover.jpg" alt="أعمال مختلفة" loading="lazy" width="720" height="540"><h3>أعمال مختلفة</h3><p class="where"></p></a>
+<a class="card" href="#d15"><img src="img/d15/../w/d15-c.jpg" alt="مطعم بسقف أسود وأبيض، خميس مليانة" loading="lazy" width="720" height="540"><h3>مطعم بسقف أسود وأبيض</h3><p class="where">خميس مليانة</p></a>
+<a class="card" href="#d16"><img src="img/d16/../w/d16-c.jpg" alt="مقهى بسقف دائري، جندل" loading="lazy" width="720" height="540"><h3>مقهى بسقف دائري</h3><p class="where">جندل</p></a>
+<a class="card" href="#d17"><img src="img/d17/../w/d17-c.jpg" alt="سقف بخطوط مضيئة، دبي" loading="lazy" width="720" height="540"><h3>سقف بخطوط مضيئة</h3><p class="where">دبي</p></a>
+<a class="card" href="#d18"><img src="img/d18/../w/d18-c.jpg" alt="سقف بإضاءة مخفية، بابا حسن" loading="lazy" width="720" height="540"><h3>سقف بإضاءة مخفية</h3><p class="where">بابا حسن</p></a>
+<a class="card" href="#d19"><img src="img/d19/../w/d19-c.jpg" alt="دورة تكوينية، البليدة" loading="lazy" width="720" height="540"><h3>دورة تكوينية</h3><p class="where">البليدة</p></a>
+<a class="card" href="#d20"><img src="img/d20/../w/d20-c.jpg" alt="إطارات جدارية (مولير)" loading="lazy" width="720" height="540"><h3>إطارات جدارية (مولير)</h3><p class="where"></p></a>
+<a class="card" href="#d21"><img src="img/d21/../w/d21-c.jpg" alt="بديل الخشب WPC" loading="lazy" width="720" height="540"><h3>بديل الخشب WPC</h3><p class="where"></p></a></div><!--/works--></div>
   </section>
   </div>
-  <section id="calc" class="pad">
-    <h2>احسب السعر</h2>
-    <form id="cf">
-      <fieldset><legend>ماذا تريد؟</legend><div class="opts"><label class="opt"><input type="radio" name="mode" value="full" checked><span>العمل مع المواد</span></label><label class="opt"><input type="radio" name="mode" value="work"><span>العمل فقط<small>المواد عليك</small></span></label></div></fieldset>
-      <fieldset><legend>نوع البلاكة</legend><div class="opts"><label class="opt"><input type="radio" name="plate" value="standard" checked><span>ستاندار<small>للغرف والصالون</small><small data-p="plate.standard"></small></span></label><label class="opt"><input type="radio" name="plate" value="hydro"><span>هيدروفيج<small>للحمام والمطبخ</small><small data-p="plate.hydro"></small></span></label><label class="opt"><input type="radio" name="plate" value="guardex"><span>غاردكس سقف<small>أسقف الخارج</small><small data-p="plate.guardex"></small></span></label><label class="opt"><input type="radio" name="plate" value="facade"><span>غاردكس واجهة<small>واجهات المحلات والمنازل</small><small data-p="plate.facade"></small></span></label></div></fieldset>
-      <fieldset><legend id="dimT">أبعاد الغرفة</legend><div class="nums"><label class="num"><span>الطول</span><span class="in"><input name="len" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="num"><span id="widT">العرض</span><span class="in"><input name="wid" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label></div></fieldset>
-      <fieldset><legend>الديكور بالمتر الخطي</legend><div class="nums"><label class="num" id="rid"><span>كاش ريدو <small data-p="rideau"></small></span><span class="in"><input name="rideau" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="num"><span>صندوق الإنارة المخفية <small data-p="box"></small></span><span class="in"><input name="box" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label></div></fieldset>
-      <fieldset><legend>من يقوم بالكهرباء؟</legend><div class="opts"><label class="opt"><input type="radio" name="elec" value="no" checked><span>عندي كهربائي</span></label><label class="opt"><input type="radio" name="elec" value="yes"><span>أنتم</span></label></div>
-        <div class="nums" id="elec" hidden><label class="num"><span>سبوت <small data-p="spot"></small></span><span class="in"><input name="spot" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>حبة</i></span></label><label class="num"><span>إنارة مخفية <small data-p="hidden"></small></span><span class="in"><input name="hidden" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="num"><span>ليد بروفايل <small data-p="led"></small></span><span class="in"><input name="led" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="num"><span>تراك لايت <small data-p="track"></small></span><span class="in"><input name="track" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><i>متر</i></span></label><label class="opt one"><input type="checkbox" name="remote"><span>تحكم عن بعد في الإضاءة<small data-p="remote"></small></span></label></div></fieldset>
-      <div id="sum" aria-live="polite"></div>
-    </form>
-  </section>
   <section id="steps" class="pad">
     <h2>كيف نعمل؟</h2>
     <ol>
-      <li><b>كلّمنا</b><span>على واتساب أو بالهاتف.</span></li>
-      <li><b>نزور المكان</b><span>نحجز معك موعدًا ونقيّم العمل.</span></li>
+      <li><b>اتصل بنا</b><span>على واتساب أو بالهاتف.</span></li>
+      <li><b>نزور المكان</b><span>نحدّد معك موعدًا ونقيّم العمل.</span></li>
       <li><b>نتفق على السعر</b><span>قبل بداية العمل.</span></li>
       <li><b>ننفّذ</b><span>بعد موافقتك نبدأ الأشغال.</span></li>
       <li><b>نسلّم</b><span>تستلم العمل جاهزًا.</span></li>
@@ -256,7 +394,7 @@ header img,.inside header img{width:190px}
 </main>
 
 <main id="album" class="pad" hidden>
-  <a class="back" href="#works">→ كل الأعمال</a>
+  <a class="back" href="#works">← كل الأعمال</a>
   <h2 id="aTitle" tabindex="-1"></h2>
   <p id="aInfo" class="where"></p>
   <p id="aDid"></p>
@@ -266,70 +404,89 @@ header img,.inside header img{width:190px}
 </main>
 
 <footer id="contact" class="pad">
-  <h2>عندك مشروع؟ كلّمنا</h2>
+  <h2>هل لديك مشروع؟ اتصل بنا</h2>
   <a class="btn main" data-wa href="#">راسلنا على واتساب</a>
   <div class="phones">
     <a href="tel:+213773798448">محمد <b>0773 79 84 48</b></a>
     <a href="tel:+213541043431">عزيز <b>0541 04 34 31</b></a>
   </div>
-  <p id="count" hidden>عدد زوار الموقع: <b></b></p>
 </footer>
 
 <dialog id="player" aria-label="فيديو"><button type="button">إغلاق</button><div></div></dialog>
 
 <a id="wa" class="up" target="_blank" rel="noopener" href="https://wa.me/213773798448"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-1.7-.9-2.9-1.5-4-3.5-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.8-.5zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.800 9.800 0 1 1 8.300 4.600zM20.500 3.500A11.800 11.800 0 0 0 1.900 17.700L.2 24l6.400-1.700A11.800 11.800 0 0 0 20.500 3.500z"/></svg><span>واتساب</span></a>
 
+<script src="lang.js"></script>
 <script src="works.js"></script>
 <script src="prices.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
 const wa=t=>'https://wa.me/213773798448?text='+encodeURIComponent(t);
-const HELLO='السلام عليكم، أريد الاستفسار عن عمل ديكور.',ask=w=>wa('السلام عليكم، أعجبني هذا العمل: '+w.name+(w.city?' ('+w.city+')':'')+'. أريد عملًا مثله.');
-document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(HELLO);a.target='_blank';a.rel='noopener'});
+// One language at a time. T gives the words of lang.js; what is missing there stays in Arabic.
+let lang='ar';try{lang=new URLSearchParams(location.search).get('lang')||localStorage.lang||'ar'}catch{}
+if(!['ar','fr','en'].includes(lang))lang='ar';
+const T=t=>LANG[t]?.[lang]||t,sep=()=>lang==='ar'?'، ':', ';
+const hello=()=>wa(T('السلام عليكم، أريد الاستفسار عن عمل ديكور.')),ask=w=>wa(T('السلام عليكم، أعجبني هذا العمل:')+' '+T(w.name)+(w.city?' ('+T(w.city)+')':'')+'. '+T('أريد عملًا مثله.'));
+document.querySelectorAll('[data-wa]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+const words=[];
+{
+  const W=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,n=>n.parentElement.closest('script,#lists')?2:1);
+  while(W.nextNode()){const n=W.currentNode,t=n.data.trim();if(LANG[t]){const[a,b]=n.data.split(t);words.push(()=>{n.data=a+T(t)+b})}}
+  for(const k of ['alt','aria-label'])document.querySelectorAll(`[${k}]`).forEach(e=>{const t=e.getAttribute(k);if(LANG[t]&&!e.closest('#lists'))words.push(()=>e.setAttribute(k,T(t)))});
+  const t=document.title;words.push(()=>{document.title=T(t)});
+}
+function speak(l){
+  lang=l;const D=document.documentElement;D.lang=l;D.dir=l==='ar'?'rtl':'ltr';
+  words.forEach(f=>f());document.querySelectorAll('[data-wa]').forEach(a=>a.href=hello());
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.lang===l));
+  badge();list();show(true);calc();
+}
+$('lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.lang=b.lang}catch{}speak(b.lang)};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 // Works added from the panel carry their own file names; the first ones are numbered.
 const fileOf=(w,i)=>w.shots[i][2]||String(i+1).padStart(2,'0')+'.jpg';
 const kinds=['الكل',...new Set(WORKS.map(w=>w.kind))];
 const FIRST=12,STEP=24;let kind='الكل',max=[FIRST,FIRST];
-const pics=n=>n===1?'صورة واحدة':n===2?'صورتان':n<=10?n+' صور':n+' صورة';
-const info=w=>[w.city,w.year].filter(Boolean).join('، ');
+const pics=n=>lang!=='ar'?n+' '+T('صورة')+(n>1?'s':''):n===1?'صورة واحدة':n===2?'صورتان':n<=10?n+' صور':n+' صورة';
+const info=w=>[T(w.city),w.year].filter(Boolean).join(sep());
 // Newest first, in two parts: decoration changed a lot from 2023 on. Works without a year come last.
 const SPLIT=2023,last=w=>Math.max(0,...(String(w.year||'').match(/\d{4}/g)||[])),first=w=>parseInt(w.year)||0;
 const byAge=[...WORKS].sort((a,b)=>last(b)-last(a)||first(b)-first(a));
 const PARTS=[['أعمال جديدة','من '+SPLIT+' إلى الآن',w=>last(w)>=SPLIT],['أعمال قديمة','قبل '+SPLIT,w=>last(w)<SPLIT]];
-const card=w=>`<a class="card" href="#${w.id}"><img src="img/${w.id}/${w.cover||'cover.jpg'}" alt="${esc(w.name)}" loading="lazy" width="720" height="540"><h3>${esc(w.name)}</h3><p class="where">${esc(info(w))}</p></a>`;
+const card=w=>`<a class="card" href="#${w.id}"><img src="img/${w.id}/${w.cover||'cover.jpg'}" alt="${esc([T(w.name),T(w.city)].filter(Boolean).join(sep()))}" loading="lazy" width="720" height="540"><h3>${esc(T(w.name))}</h3><p class="where">${esc(info(w))}</p></a>`;
 function list(){
-  $('tabs').innerHTML=kinds.map(k=>`<button type="button" aria-pressed="${k===kind}">${k}</button>`).join('');
+  $('tabs').innerHTML=kinds.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===kind}">${T(k)}</button>`).join('');
   $('lists').innerHTML=PARTS.map(([name,when,has],i)=>{
     const L=byAge.filter(w=>has(w)&&(kind==='الكل'||w.kind===kind)),rest=L.length-max[i];
-    return L.length?`<div class="part">${L.some(last)?`<h3 class="age">${name}<small>${when}</small></h3>`:''}<div class="grid">${L.slice(0,max[i]).map(card).join('')}</div>${rest>0?`<div class="more"><button type="button" class="btn" data-i="${i}">المزيد (${rest})</button></div>`:''}</div>`:''}).join('');
+    return L.length?`<div class="part">${L.some(last)?`<h3 class="age">${T(name)}<small>${T(when)}</small></h3>`:''}<div class="grid">${L.slice(0,max[i]).map(card).join('')}</div>${rest>0?`<div class="more"><button type="button" class="btn" data-i="${i}">${T('المزيد')} (${rest})</button></div>`:''}</div>`:''}).join('');
 }
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.textContent;max=[FIRST,FIRST];list()}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;max=[FIRST,FIRST];list()}};
 $('lists').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i,n=max[i],at=[...$('lists').children].indexOf(b.closest('.part'));max[i]+=STEP;list();$('lists').children[at].querySelectorAll('.card')[n].focus({preventScroll:true})}};
-function show(){
+function show(stay){
   const w=WORKS.find(w=>'#'+w.id===location.hash);
   document.body.className=w?'inside':'';$('home').hidden=!!w;$('album').hidden=!w;
-  $('wa').href=w?ask(w):wa(HELLO);
-  if(!w){const t=location.hash.length>1&&$(location.hash.slice(1));if(t)t.scrollIntoView({behavior:'instant'});return}
-  $('aTitle').textContent=w.name;
+  $('wa').href=w?ask(w):hello();
+  if(!w){const t=location.hash.length>1&&$(location.hash.slice(1));if(t&&!stay){if(t.id==='calc')t.open=true;t.scrollIntoView({behavior:'instant'})}return}
+  $('aTitle').textContent=T(w.name);
   $('aInfo').textContent=[info(w),pics(new Set(w.shots.map((s,i)=>fileOf(w,i))).size)].filter(Boolean).join(' · ');
-  $('aDid').textContent=w.did;
-  const img=([W,H],i,t)=>`<img src="img/${w.id}/${fileOf(w,i)}" alt="${esc(w.name)}، ${t||'صورة '+(i+1)}" width="${W}" height="${H}" loading="lazy">`;
+  $('aDid').textContent=T(w.did);
+  const img=([W,H],i,t)=>`<img src="img/${w.id}/${fileOf(w,i)}" alt="${esc([T(w.name),T(w.city),t?T(t):T('صورة')+' '+(i+1)].filter(Boolean).join(sep()))}" width="${W}" height="${H}" loading="lazy">`;
   // A picture with a 4th and 5th value belongs to a before and after row: [w, h, file, row, 'قبل' | 'أثناء' | 'بعد'].
-  const rows={};w.shots.forEach((s,i)=>{if(s[3])(rows[s[3]]??=[]).push(`<figure>${img(s,i,s[4])}<figcaption>${esc(s[4])}</figcaption></figure>`)});
+  const rows={};w.shots.forEach((s,i)=>{if(s[3])(rows[s[3]]??=[]).push(`<figure>${img(s,i,s[4])}<figcaption>${esc(T(s[4]))}</figcaption></figure>`)});
   $('shots').innerHTML=w.shots.map((s,i)=>s[3]?'':img(s,i)).join('');
-  const R=Object.values(rows);$('ba').innerHTML=R.length?'<h3>قبل وبعد</h3>'+R.map(r=>`<div class="pair">${r.join('')}</div>`).join(''):'';
+  const R=Object.values(rows);$('ba').innerHTML=R.length?'<h3>'+T('قبل وبعد')+'</h3>'+R.map(r=>`<div class="pair">${r.join('')}</div>`).join(''):'';
   $('aAsk').href=ask(w);
-  scrollTo({top:0,behavior:'instant'});
+  if(!stay)scrollTo({top:0,behavior:'instant'});
 }
+document.querySelectorAll('a[href="#calc"]').forEach(a=>a.addEventListener('click',()=>{$('calc').open=true}));
 // The first pictures take turns, 5 seconds each; the next one shows only once it has loaded.
 const phone=matchMedia('(max-width:600px)').matches,box=document.querySelector('.hero');
 const pic=HERO.map((pos,i)=>{const m=new Image();m.alt='';m.style.objectPosition=pos[phone?1:0];m.decoding=i?'async':'sync';return m}),load=i=>{pic[i].src=`img/hero${i+1}${phone?'m':''}.jpg`};
 pic[0].onload=pic[0].onerror=()=>{for(let i=1;i<pic.length;i++)load(i)};
 pic[0].className='on';load(0);box.prepend(...pic);
-let at=0;
-if(pic.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const n=(at+1)%pic.length;if(!pic[n].complete||!pic[n].naturalWidth)return;pic[at].className='';pic[n].className='on';at=n;$('idea').hidden=!HERO[n][2];$('idea').textContent=HERO[n][2]||''},5000);
+let at=0;const badge=()=>{$('idea').hidden=!HERO[at][2];$('idea').textContent=T(HERO[at][2]||'')};
+if(pic.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const n=(at+1)%pic.length;if(!pic[n].complete||!pic[n].naturalWidth)return;pic[at].className='';pic[n].className='on';at=n;badge()},5000);
 // Price calculator. The prices are in prices.js; while one that is needed is missing, no total is shown.
 const F=$('cf'),NF=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
 const val=n=>{const t=F.elements[n].value.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[,،٫]/g,'.').trim(),v=/^\d*\.?\d+$|^\d+\.$/.test(t)?parseFloat(t):0;return Math.min(v,10000)};
@@ -337,18 +494,18 @@ function calc(){
   const o=n=>F.elements[n].value,yes=o('elec')==='yes',k=o('mode')==='full'?'full':'work';
   $('elec').hidden=!yes;
   const fac=o('plate')==='facade';
-  $('dimT').textContent=fac?'أبعاد الواجهة':'أبعاد الغرفة';$('widT').textContent=fac?'الارتفاع':'العرض';$('rid').hidden=fac;
-  F.querySelectorAll('[data-p]').forEach(e=>{const n=e.dataset.p,p=(n.startsWith('plate.')?PRICES.plate[n.slice(6)]:PRICES[n])[k];e.textContent=p>0?NF.format(p)+' دج '+(n.startsWith('plate.')?'للمتر المربع':n==='spot'?'للحبة':n==='remote'?'':'للمتر'):''});
+  $('dimT').textContent=T(fac?'أبعاد الواجهة':'أبعاد الغرفة');$('widT').textContent=T(fac?'الارتفاع':'العرض');$('rid').hidden=fac;
+  F.querySelectorAll('[data-p]').forEach(e=>{const n=e.dataset.p,p=(n.startsWith('plate.')?PRICES.plate[n.slice(6)]:PRICES[n])[k];e.textContent=p>0?NF.format(p)+' '+T('دج')+' '+(n.startsWith('plate.')?T('للمتر المربع'):n==='spot'?T('للقطعة'):n==='remote'?'':T('للمتر')):''});
   const area=Math.round(val('len')*val('wid')*100)/100;
-  const L=[[{standard:'سقف ستاندار',hydro:'سقف هيدروفيج',guardex:'سقف غاردكس',facade:'واجهة غاردكس'}[o('plate')],area,'م²',PRICES.plate[o('plate')]],['كاش ريدو',fac?0:val('rideau'),'متر',PRICES.rideau],['صندوق الإنارة المخفية',val('box'),'متر',PRICES.box]];
-  if(yes){L.push(['سبوت',Math.round(val('spot')),'حبة',PRICES.spot],['إنارة مخفية',val('hidden'),'متر',PRICES.hidden],['ليد بروفايل',val('led'),'متر',PRICES.led],['تراك لايت',val('track'),'متر',PRICES.track]);if(F.elements.remote.checked)L.push(['تحكم عن بعد في الإضاءة',1,'',PRICES.remote])}
+  const L=[[{standard:'سقف ستاندار',hydro:'سقف هيدروفيج',guardex:'سقف غاردكس',facade:'واجهة غاردكس'}[o('plate')],area,'م²',PRICES.plate[o('plate')]],['حاجب الستائر',fac?0:val('rideau'),'متر',PRICES.rideau],['صندوق الإنارة المخفية',val('box'),'متر',PRICES.box]];
+  if(yes){L.push(['سبوت',Math.round(val('spot')),'قطعة',PRICES.spot],['إنارة مخفية',val('hidden'),'متر',PRICES.hidden],['ليد بروفايل',val('led'),'متر',PRICES.led],['تراك لايت',val('track'),'متر',PRICES.track]);if(F.elements.remote.checked)L.push(['تحكم عن بعد في الإضاءة',1,'',PRICES.remote])}
   const use=L.filter(l=>l[1]>0);
-  if(!area){$('sum').innerHTML=`<p class="note">${fac?'اكتب طول الواجهة وارتفاعها':'اكتب طول الغرفة وعرضها'} ليظهر الحساب.</p>`;return}
-  const priced=use.every(l=>l[3]&&l[3][k]>0),qty=l=>l[2]?NF.format(l[1])+' '+l[2]:'نعم',total=priced?Math.round(use.reduce((t,l)=>t+l[1]*l[3][k],0)):0;
-  const msg=[fac?'السلام عليكم، أريد سعر واجهة:':'السلام عليكم، أريد سعر سقف غرفة:',k==='full'?'العمل مع المواد':'العمل فقط',`الأبعاد: ${NF.format(val('len'))} × ${NF.format(val('wid'))} متر`,...use.map(l=>l[0]+': '+qty(l)),yes?'الكهرباء: أنتم':'الكهرباء: عندي كهربائي',...(priced?['السعر التقريبي في الموقع: '+NF.format(total)+' دج']:[])].join('\n');
-  $('sum').innerHTML='<ul>'+use.map(l=>`<li><span>${l[0]}${priced&&l[2]?'، '+qty(l):''}</span><b>${priced?NF.format(Math.round(l[1]*l[3][k]))+' دج':qty(l)}</b></li>`).join('')+'</ul>'+(priced?`<p class="total"><span>السعر الإجمالي ${fac?'للواجهة':'للغرفة'}</span><span>${NF.format(total)} دج</span></p><p class="note">سعر تقريبي. السعر النهائي بعد زيارة المكان.</p>`:'<p class="note">أرسل لنا هذا الحساب ونجيبك بالسعر الإجمالي.</p>')+`<a class="btn dark" target="_blank" rel="noopener" href="${wa(msg)}">أرسل الحساب على واتساب</a>`;
+  if(!area){$('sum').innerHTML=`<p class="note">${T(fac?'اكتب طول الواجهة وارتفاعها ليظهر الحساب.':'اكتب طول الغرفة وعرضها ليظهر الحساب.')}</p>`;return}
+  const priced=use.every(l=>l[3]&&l[3][k]>0),qty=l=>l[2]?NF.format(l[1])+' '+T(l[2]):T('نعم'),total=priced?Math.round(use.reduce((t,l)=>t+l[1]*l[3][k],0)):0;
+  const msg=[T(fac?'السلام عليكم، أريد سعر واجهة:':'السلام عليكم، أريد سعر سقف غرفة:'),T(k==='full'?'العمل مع المواد':'العمل فقط'),`${T('الأبعاد:')} ${NF.format(val('len'))} × ${NF.format(val('wid'))} ${T('متر')}`,...use.map(l=>T(l[0])+': '+qty(l)),T(yes?'الكهرباء: أنتم':'الكهرباء: لديّ كهربائي'),...(priced?[T('السعر التقريبي في الموقع:')+' '+NF.format(total)+' '+T('دج')]:[])].join('\n');
+  $('sum').innerHTML='<ul>'+use.map(l=>`<li><span>${T(l[0])}${priced&&l[2]?sep()+qty(l):''}</span><b>${priced?NF.format(Math.round(l[1]*l[3][k]))+' '+T('دج'):qty(l)}</b></li>`).join('')+'</ul>'+(priced?`<p class="total"><span>${T(fac?'السعر الإجمالي للواجهة':'السعر الإجمالي للغرفة')}</span><span>${NF.format(total)} ${T('دج')}</span></p><p class="note">${T('سعر تقريبي. السعر النهائي بعد زيارة المكان.')}</p>`:`<p class="note">${T('أرسل لنا هذا الحساب ونجيبك بالسعر الإجمالي.')}</p>`)+`<a class="btn dark" target="_blank" rel="noopener" href="${wa(msg)}">${T('أرسل الحساب على واتساب')}</a>`;
 }
-F.oninput=calc;F.onsubmit=e=>e.preventDefault();calc();
+F.oninput=calc;F.onsubmit=e=>e.preventDefault();
 // The WhatsApp button steps aside where the page already offers one, and where it would cover the prices. On phones it sits beside the logo, then stays away until the first screen has passed.
 const HEAD=document.querySelector('header'),seen=new Set(),eye=new IntersectionObserver(L=>{L.forEach(e=>seen[e.isIntersecting?'add':'delete'](e.target));const top=seen.has(HEAD);$('wa').classList.toggle('up',top);$('wa').classList.toggle('off',[...seen].some(e=>e!==HEAD&&!(top&&e===box)))});
 [$('contact'),$('aAsk'),$('sum'),HEAD,box].forEach(e=>eye.observe(e));
@@ -357,13 +514,8 @@ const P=$('player');
 document.querySelector('.vids').onclick=e=>{const a=e.target.closest('[data-reel]');if(!a||!P.showModal||e.ctrlKey||e.metaKey)return;e.preventDefault();
   P.lastChild.innerHTML=`<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(a.href)}&show_text=false&width=420&height=746" title="${esc(a.textContent)}" allow="autoplay;encrypted-media;picture-in-picture;web-share" allowfullscreen scrolling="no"></iframe>`;P.showModal()};
 P.onclick=e=>{if(e.target===P||e.target.closest('button'))P.close()};P.onclose=()=>{P.lastChild.innerHTML=''};
-// Visitor count: each device is counted once, and only on the published site. If the service does not answer, nothing is shown.
-if(location.hostname.endsWith('.github.io')){
-  let old=false;try{old=!!localStorage.seen}catch{}
-  fetch('https://abacus.jasoncameron.dev/'+(old?'get':'hit')+'/v209276c54445/visits',{referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():0).then(d=>{if(!(d.value>0))return;try{localStorage.seen=1}catch{}$('count').lastChild.textContent=NF.format(d.value);$('count').hidden=false}).catch(()=>{});
-}
-addEventListener('hashchange',show);
-list();show();
+addEventListener('hashchange',()=>show());
+speak(lang);show();
 }
 </script>
 </body>
