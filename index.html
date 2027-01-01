@@ -95,6 +95,12 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.3}
 #aDid{font-size:18px;margin:6px 0 24px}
 .shots{columns:2;column-gap:14px}
 .shots img{width:100%;height:auto;margin-bottom:14px;border-radius:4px;break-inside:avoid;background:#ebe8e4}
+#ba h3{font-size:22px;margin:22px 0 10px}
+.pair{display:flex;gap:6px;margin-bottom:18px}
+.pair figure{flex:1;margin:0}
+.pair img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px;background:#ebe8e4}
+.pair figcaption{text-align:center;font-size:14px;font-weight:600;padding-top:4px}
+#more{text-align:center;margin-top:22px}#more .btn{background:#fff;color:var(--ink);border-color:var(--ink)}
 #album .ask{margin-top:18px;text-align:center}
 #contact{background:var(--ink);color:#fff;text-align:center;padding-block:clamp(40px,6vw,80px)}
 #contact h2{margin-bottom:22px}
@@ -161,6 +167,7 @@ header img,.inside header img{width:190px}
     <h2>أعمالنا</h2>
     <div class="tabs" id="tabs"></div>
     <div class="grid" id="grid"></div>
+    <div id="more" hidden><button type="button" class="btn"></button></div>
   </section>
   </div>
   <section id="calc" class="pad">
@@ -183,6 +190,7 @@ header img,.inside header img{width:190px}
   <p id="aInfo" class="where"></p>
   <p id="aDid"></p>
   <div class="shots" id="shots"></div>
+  <div id="ba"></div>
   <div class="ask"><a class="btn dark" id="aAsk" target="_blank" rel="noopener">أريد عملًا مثل هذا</a></div>
 </main>
 
@@ -206,22 +214,29 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 // Works added from the panel carry their own file names; the first ones are numbered.
 const fileOf=(w,i)=>w.shots[i][2]||String(i+1).padStart(2,'0')+'.jpg';
 const kinds=['الكل',...new Set(WORKS.map(w=>w.kind))];
-let kind='الكل';
+const STEP=24;let kind='الكل',max=STEP;
 const pics=n=>n===1?'صورة واحدة':n===2?'صورتان':n<=10?n+' صور':n+' صورة';
 const info=w=>[w.city,w.year].filter(Boolean).join('، ');
 function list(){
   $('tabs').innerHTML=kinds.map(k=>`<button type="button" aria-pressed="${k===kind}">${k}</button>`).join('');
-  $('grid').innerHTML=WORKS.filter(w=>kind==='الكل'||w.kind===kind).map(w=>`<a class="card" href="#${w.id}"><img src="img/${w.id}/${w.cover||'cover.jpg'}" alt="${esc(w.name)}" loading="lazy" width="720" height="540"><h3>${esc(w.name)}</h3><p class="where">${esc(info(w))}</p></a>`).join('');
+  const L=WORKS.filter(w=>kind==='الكل'||w.kind===kind);
+  $('more').hidden=L.length<=max;$('more').firstChild.textContent='المزيد من الأعمال ('+(L.length-max)+')';
+  $('grid').innerHTML=L.slice(0,max).map(w=>`<a class="card" href="#${w.id}"><img src="img/${w.id}/${w.cover||'cover.jpg'}" alt="${esc(w.name)}" loading="lazy" width="720" height="540"><h3>${esc(w.name)}</h3><p class="where">${esc(info(w))}</p></a>`).join('');
 }
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.textContent;list()}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.textContent;max=STEP;list()}};
+$('more').onclick=e=>{if(e.target.closest('button')){const n=max;max+=STEP;list();$('grid').children[n].focus({preventScroll:true})}};
 function show(){
   const w=WORKS.find(w=>'#'+w.id===location.hash);
   document.body.className=w?'inside':'';$('home').hidden=!!w;$('album').hidden=!w;
   if(!w){const t=location.hash.length>1&&$(location.hash.slice(1));if(t)t.scrollIntoView({behavior:'instant'});return}
   $('aTitle').textContent=w.name;
-  $('aInfo').textContent=[info(w),pics(w.shots.length)].filter(Boolean).join(' · ');
+  $('aInfo').textContent=[info(w),pics(new Set(w.shots.map((s,i)=>fileOf(w,i))).size)].filter(Boolean).join(' · ');
   $('aDid').textContent=w.did;
-  $('shots').innerHTML=w.shots.map(([W,H],i)=>`<img src="img/${w.id}/${fileOf(w,i)}" alt="${esc(w.name)}، صورة ${i+1}" width="${W}" height="${H}" loading="lazy">`).join('');
+  const img=([W,H],i,t)=>`<img src="img/${w.id}/${fileOf(w,i)}" alt="${esc(w.name)}، ${t||'صورة '+(i+1)}" width="${W}" height="${H}" loading="lazy">`;
+  // A picture with a 4th and 5th value belongs to a before and after row: [w, h, file, row, 'قبل' | 'أثناء' | 'بعد'].
+  const rows={};w.shots.forEach((s,i)=>{if(s[3])(rows[s[3]]??=[]).push(`<figure>${img(s,i,s[4])}<figcaption>${esc(s[4])}</figcaption></figure>`)});
+  $('shots').innerHTML=w.shots.map((s,i)=>s[3]?'':img(s,i)).join('');
+  const R=Object.values(rows);$('ba').innerHTML=R.length?'<h3>قبل وبعد</h3>'+R.map(r=>`<div class="pair">${r.join('')}</div>`).join(''):'';
   $('aAsk').href=wa('السلام عليكم، أعجبني هذا العمل: '+w.name+(w.city?' ('+w.city+')':'')+'. أريد عملًا مثله.');
   scrollTo({top:0,behavior:'instant'});
 }
